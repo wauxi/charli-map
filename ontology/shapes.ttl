@@ -1,0 +1,260 @@
+@prefix sh:     <http://www.w3.org/ns/shacl#> .
+@prefix mc:     <https://example.github.io/charli-map/vocab#> .
+@prefix schema: <https://schema.org/> .
+@prefix prov:   <http://www.w3.org/ns/prov#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+
+# SHACL validation shapes for the Music Collaboration dataset.
+# Written against SOURCE_BASE (rewritten to BASE by config.mjs during validation/site build).
+
+mc:PersonShape
+    a sh:NodeShape ;
+    sh:targetClass schema:Person ;
+    sh:property [
+        sh:path schema:name ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "A person must have a string schema:name."@en ;
+    ] ;
+    sh:property [
+        sh:path schema:url ;
+        sh:minCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:message "A person must have an IRI schema:url."@en ;
+    ] ;
+    sh:property [
+        sh:path schema:sameAs ;
+        sh:nodeKind sh:IRI ;
+        sh:message "schema:sameAs links must be IRIs."@en ;
+    ] ;
+    sh:property [
+        sh:path mc:collaboratedWith ;
+        sh:nodeKind sh:IRI ;
+        sh:or ( [ sh:class schema:Person ] [ sh:class schema:MusicGroup ] ) ;
+        sh:message "mc:collaboratedWith must point to a schema:Person or schema:MusicGroup."@en ;
+    ] ;
+    sh:property [
+        sh:path schema:memberOf ;
+        sh:nodeKind sh:IRI ;
+        sh:class schema:MusicGroup ;
+        sh:message "schema:memberOf must point to a schema:MusicGroup."@en ;
+    ] .
+
+mc:MusicGroupShape
+    a sh:NodeShape ;
+    sh:targetClass schema:MusicGroup ;
+    sh:property [
+        sh:path schema:name ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "A music group must have a string schema:name."@en ;
+    ] ;
+    sh:property [
+        sh:path schema:url ;
+        sh:minCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:message "A music group must have an IRI schema:url."@en ;
+    ] ;
+    sh:property [
+        sh:path schema:sameAs ;
+        sh:nodeKind sh:IRI ;
+        sh:message "schema:sameAs links must be IRIs."@en ;
+    ] ;
+    sh:property [
+        sh:path mc:collaboratedWith ;
+        sh:nodeKind sh:IRI ;
+        sh:or ( [ sh:class schema:Person ] [ sh:class schema:MusicGroup ] ) ;
+        sh:message "mc:collaboratedWith must point to a schema:Person or schema:MusicGroup."@en ;
+    ] ;
+    sh:property [
+        sh:path schema:member ;
+        sh:nodeKind sh:IRI ;
+        sh:or ( [ sh:class schema:Person ] [ sh:class schema:MusicGroup ] ) ;
+        sh:message "schema:member must point to a schema:Person or schema:MusicGroup."@en ;
+    ] .
+
+mc:MusicRecordingShape
+    a sh:NodeShape ;
+    sh:targetClass schema:MusicRecording ;
+    sh:property [
+        sh:path schema:name ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "A recording must have a string schema:name."@en ;
+    ] ;
+    sh:property [
+        sh:path schema:url ;
+        sh:minCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:message "A recording must have an IRI schema:url."@en ;
+    ] ;
+    sh:property [
+        sh:path mc:hasCredit ;
+        sh:minCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:class mc:Credit ;
+        sh:message "Every recording must have at least one mc:hasCredit pointing to an mc:Credit."@en ;
+    ] ;
+    sh:property [
+        sh:path schema:datePublished ;
+        sh:datatype xsd:gYear ;
+        sh:pattern "^[0-9]{4}$" ;
+        sh:message "schema:datePublished must be a 4-digit xsd:gYear."@en ;
+    ] ;
+    sh:property [
+        sh:path schema:dateCreated ;
+        sh:datatype xsd:gYear ;
+        sh:pattern "^[0-9]{4}$" ;
+        sh:message "schema:dateCreated must be a 4-digit xsd:gYear."@en ;
+    ] ;
+    sh:property [
+        sh:path schema:inAlbum ;
+        sh:nodeKind sh:IRI ;
+        sh:class schema:MusicAlbum ;
+        sh:message "schema:inAlbum must point to a schema:MusicAlbum."@en ;
+    ] ;
+    sh:property [
+        sh:path schema:isBasedOn ;
+        sh:nodeKind sh:IRI ;
+        sh:class schema:MusicRecording ;
+        sh:message "schema:isBasedOn must point to a schema:MusicRecording."@en ;
+    ] ;
+    sh:property [
+        sh:path schema:byArtist ;
+        sh:nodeKind sh:IRI ;
+        sh:or ( [ sh:class schema:Person ] [ sh:class schema:MusicGroup ] ) ;
+        sh:message "schema:byArtist must point to a schema:Person or schema:MusicGroup."@en ;
+    ] ;
+    sh:property [
+        sh:path schema:producer ;
+        sh:nodeKind sh:IRI ;
+        sh:or ( [ sh:class schema:Person ] [ sh:class schema:MusicGroup ] ) ;
+        sh:message "schema:producer must point to a schema:Person or schema:MusicGroup."@en ;
+    ] ;
+    sh:property [
+        sh:path mc:featuredArtist ;
+        sh:nodeKind sh:IRI ;
+        sh:or ( [ sh:class schema:Person ] [ sh:class schema:MusicGroup ] ) ;
+        sh:message "mc:featuredArtist must point to a schema:Person or schema:MusicGroup."@en ;
+    ] ;
+    sh:property [
+        sh:path mc:remixer ;
+        sh:nodeKind sh:IRI ;
+        sh:or ( [ sh:class schema:Person ] [ sh:class schema:MusicGroup ] ) ;
+        sh:message "mc:remixer must point to a schema:Person or schema:MusicGroup."@en ;
+    ] ;
+    sh:property [
+        sh:path schema:recordingOf ;
+        sh:nodeKind sh:IRI ;
+        sh:class schema:MusicComposition ;
+        sh:message "schema:recordingOf must point to a schema:MusicComposition."@en ;
+    ] .
+
+mc:UnreleasedRecordingShape
+    a sh:NodeShape ;
+    sh:targetClass mc:UnreleasedRecording ;
+    sh:property [
+        sh:path schema:citation ;
+        sh:minCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:message "An unreleased recording must cite its wiki source via schema:citation."@en ;
+    ] ;
+    sh:property [
+        sh:path mc:era ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:class mc:Era ;
+        sh:message "mc:era is functional (at most one mc:Era per recording)."@en ;
+    ] ;
+    sh:property [
+        sh:path schema:inAlbum ;
+        sh:maxCount 0 ;
+        sh:message "An unreleased recording must not have schema:inAlbum."@en ;
+    ] ;
+    sh:property [
+        sh:path schema:datePublished ;
+        sh:maxCount 0 ;
+        sh:message "An unreleased recording must use schema:dateCreated instead of schema:datePublished."@en ;
+    ] .
+
+mc:LeakedRecordingShape
+    a sh:NodeShape ;
+    sh:targetClass mc:LeakedRecording ;
+    sh:not [ sh:class mc:UnleakedRecording ] ;
+    sh:message "mc:LeakedRecording and mc:UnleakedRecording are disjoint."@en .
+
+mc:CreditShape
+    a sh:NodeShape ;
+    sh:targetClass mc:Credit ;
+    sh:or (
+        [ sh:class mc:PerformerCredit ]
+        [ sh:class mc:FeaturingCredit ]
+        [ sh:class mc:ProducerCredit ]
+        [ sh:class mc:WriterCredit ]
+        [ sh:class mc:RemixerCredit ]
+        [ sh:class mc:MixingCredit ]
+        [ sh:class mc:RecordingEngineerCredit ]
+        [ sh:class mc:VocalCredit ]
+    ) ;
+    sh:message "Every mc:Credit must belong to one of the 8 role subclasses."@en ;
+    sh:property [
+        sh:path mc:creditedAgent ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:or ( [ sh:class schema:Person ] [ sh:class schema:MusicGroup ] ) ;
+        sh:message "Every mc:Credit must link to exactly one schema:Person or schema:MusicGroup via mc:creditedAgent."@en ;
+    ] ;
+    sh:property [
+        sh:path prov:wasDerivedFrom ;
+        sh:nodeKind sh:IRI ;
+        sh:message "prov:wasDerivedFrom must be an IRI."@en ;
+    ] ;
+    sh:property [
+        sh:path prov:wasDerivedFrom ;
+        sh:minCount 1 ;
+        sh:severity sh:Warning ;
+        sh:message "Credit has no prov:wasDerivedFrom source (manual credit without citation)."@en ;
+    ] .
+
+# Explicit shapes for all Credit role subclasses (verified even without RDFS subclass inference)
+mc:CreditRoleSubclassProperty
+    a sh:PropertyShape ;
+    sh:path mc:creditedAgent ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:nodeKind sh:IRI ;
+    sh:or ( [ sh:class schema:Person ] [ sh:class schema:MusicGroup ] ) ;
+    sh:message "Every role credit subclass must have exactly one mc:creditedAgent (Person or MusicGroup)."@en .
+
+mc:PerformerCreditShape         a sh:NodeShape ; sh:targetClass mc:PerformerCredit ;         sh:property mc:CreditRoleSubclassProperty .
+mc:FeaturingCreditShape         a sh:NodeShape ; sh:targetClass mc:FeaturingCredit ;         sh:property mc:CreditRoleSubclassProperty .
+mc:ProducerCreditShape          a sh:NodeShape ; sh:targetClass mc:ProducerCredit ;          sh:property mc:CreditRoleSubclassProperty .
+mc:WriterCreditShape            a sh:NodeShape ; sh:targetClass mc:WriterCredit ;            sh:property mc:CreditRoleSubclassProperty .
+mc:RemixerCreditShape           a sh:NodeShape ; sh:targetClass mc:RemixerCredit ;           sh:property mc:CreditRoleSubclassProperty .
+mc:MixingCreditShape            a sh:NodeShape ; sh:targetClass mc:MixingCredit ;            sh:property mc:CreditRoleSubclassProperty .
+mc:RecordingEngineerCreditShape a sh:NodeShape ; sh:targetClass mc:RecordingEngineerCredit ; sh:property mc:CreditRoleSubclassProperty .
+mc:VocalCreditShape             a sh:NodeShape ; sh:targetClass mc:VocalCredit ;             sh:property mc:CreditRoleSubclassProperty .
+
+mc:MusicAlbumShape
+    a sh:NodeShape ;
+    sh:targetClass schema:MusicAlbum ;
+    sh:property [ sh:path schema:name ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ;
+        sh:message "An album must have exactly one string schema:name."@en ] ;
+    sh:property [ sh:path schema:url ; sh:minCount 1 ; sh:nodeKind sh:IRI ;
+        sh:message "An album must have an IRI schema:url."@en ] ;
+    sh:property [ sh:path schema:byArtist ; sh:minCount 1 ; sh:nodeKind sh:IRI ; sh:or ( [ sh:class schema:Person ] [ sh:class schema:MusicGroup ] ) ;
+        sh:message "An album must have a schema:byArtist: a schema:Person or schema:MusicGroup."@en ] ;
+    sh:property [ sh:path schema:track ; sh:minCount 1 ; sh:nodeKind sh:IRI ; sh:class schema:MusicRecording ;
+        sh:message "An album must list its recordings with schema:track."@en ] .
+
+mc:MusicCompositionShape
+    a sh:NodeShape ;
+    sh:targetClass schema:MusicComposition ;
+    sh:property [ sh:path schema:name ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ;
+        sh:message "A composition must have exactly one string schema:name."@en ] ;
+    sh:property [ sh:path schema:composer ; sh:minCount 1 ; sh:nodeKind sh:IRI ; sh:or ( [ sh:class schema:Person ] [ sh:class schema:MusicGroup ] ) ;
+        sh:message "A composition must have a schema:composer: a schema:Person or schema:MusicGroup."@en ] ;
+    sh:property [ sh:path schema:isBasedOn ; sh:nodeKind sh:IRI ; sh:class schema:MusicComposition ;
+        sh:message "A composition can only be based on another schema:MusicComposition."@en ] .

@@ -1,0 +1,19 @@
+# CQ4. Who worked with Charli the most? (number of common tracks, released + unreleased)
+PREFIX schema: <https://schema.org/>
+PREFIX person: <https://example.github.io/charli-map/person/>
+PREFIX mc:     <https://example.github.io/charli-map/vocab#>
+PREFIX prov:   <http://www.w3.org/ns/prov#>
+PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:    <http://www.w3.org/2002/07/owl#>
+
+SELECT ?p ?name (COUNT(DISTINCT ?t) AS ?tracks)
+WHERE {
+  BIND(person:charli-xcx AS ?charli)
+  ?t mc:hasCredit/mc:creditedAgent ?charli ;
+     mc:hasCredit/mc:creditedAgent ?p .
+  ?p schema:name ?name .
+  FILTER(?p != ?charli)
+}
+GROUP BY ?p ?name   # by IRI: two people with the same name stay apart
+ORDER BY DESC(?tracks) ?name   # ?name: a stable order for ties before LIMIT
+LIMIT 20

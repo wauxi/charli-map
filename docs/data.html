@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Data &amp; quality — Charli XCX collaboration map</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Where the data comes from and how reliable it is: 4922 credits, 32% confirmed by two or more sources.">
+<link rel="canonical" href="https://wauxi.github.io/charli-map/data">
+<meta property="og:title" content="Data &amp; quality">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wauxi.github.io/charli-map/data">
+<meta property="og:site_name" content="Charli XCX collaboration map">
+<meta property="og:description" content="Where the data comes from and how reliable it is: 4922 credits, 32% confirmed by two or more sources.">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": {
+    "@vocab": "https://schema.org/",
+    "mc": "https://wauxi.github.io/charli-map/vocab#",
+    "prov": "http://www.w3.org/ns/prov#",
+    "sameAs": {
+      "@type": "@id"
+    },
+    "url": {
+      "@type": "@id"
+    },
+    "citation": {
+      "@type": "@id"
+    },
+    "datePublished": {
+      "@type": "http://www.w3.org/2001/XMLSchema#gYear"
+    },
+    "dateCreated": {
+      "@type": "http://www.w3.org/2001/XMLSchema#gYear"
+    }
+  },
+  "@id": "https://wauxi.github.io/charli-map/data.jsonld",
+  "@type": "Dataset",
+  "name": "Charli XCX collaboration map — data",
+  "description": "Credits of released and unreleased recordings around Charli XCX, A. G. Cook and SOPHIE, with the source of every credit.",
+  "url": "https://wauxi.github.io/charli-map/data",
+  "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "isBasedOn": [
+    "https://musicbrainz.org",
+    "https://www.discogs.com",
+    "https://charlixcx.fandom.com",
+    "https://msmsmsm.fandom.com"
+  ],
+  "distribution": {
+    "@type": "DataDownload",
+    "encodingFormat": "application/ld+json",
+    "contentUrl": "https://wauxi.github.io/charli-map/data.jsonld"
+  },
+  "variableMeasured": [
+    {
+      "@type": "PropertyValue",
+      "name": "credits",
+      "value": 4922
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "credits confirmed by two or more sources",
+      "value": 1565
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "recordings",
+      "value": 788
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "agents",
+      "value": 744
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<nav><a href="index.html">Home</a><a href="graph.html">Graph</a><a href="people.html">People</a><a href="tracks.html">Tracks</a><a href="sparql.html">SPARQL</a><a href="vocab.html">Vocabulary</a><a href="data.html" class="on">Data & quality</a></nav>
+<main>
+<h1>Data & quality</h1>
+<p>Every credit (a person, a role, a recording) keeps the list of sources that state it. When two sources say the same,
+the fact is stored once with both links (<code>prov:wasDerivedFrom</code>). This page counts how often that happens.</p>
+<div class="stats">
+<div><b>4922</b>credits</div>
+<div><b>32%</b>confirmed by 2+ sources</div>
+<div><b>788</b>recordings (415 released)</div>
+<div><b>744</b>people and groups</div>
+</div>
+
+<h2>Sources</h2>
+<table><tr><th>Source</th><th>Licence</th><th>Used for</th><th class="n">Credits</th><th class="n">Only here</th></tr>
+<tr><td><a href="https://musicbrainz.org" target="_blank" rel="noopener noreferrer">MusicBrainz</a></td><td>CC0</td><td>Released recordings, their credits and artist relations (API, 1 request/s).</td>
+<td class="n">2652</td><td class="n">1207</td></tr>
+<tr><td><a href="https://www.discogs.com" target="_blank" rel="noopener noreferrer">Discogs</a></td><td>Discogs API terms</td><td>Release credits for tracks already in the map (confirms or adds roles).</td>
+<td class="n">1141</td><td class="n">265</td></tr>
+<tr><td><a href="https://charlixcx.fandom.com" target="_blank" rel="noopener noreferrer">Charli XCX Wiki</a></td><td>CC BY-SA 3.0</td><td>Unreleased songs (with eras and leak status) and released collaborations.</td>
+<td class="n">2718</td><td class="n">1601</td></tr>
+<tr><td><a href="https://msmsmsm.fandom.com" target="_blank" rel="noopener noreferrer">SOPHIE Wiki</a></td><td>CC BY-SA 3.0</td><td>Unreleased SOPHIE songs and her work for other artists.</td>
+<td class="n">422</td><td class="n">280</td></tr>
+<tr><td>Article</td><td>—</td><td>Press article cited by hand for a track that the databases do not have (singasong).</td>
+<td class="n">4</td><td class="n">4</td></tr>
+<tr><td><a href="https://www.wikidata.org" target="_blank" rel="noopener noreferrer">Wikidata</a></td><td>CC0</td><td>Links (<code>sameAs</code>), person or group, other names of the same person.</td><td class="n">—</td><td class="n">—</td></tr>
+</table>
+<p class="meta">“Credits” — how many credits this source states; “only here” — how many no other source confirms.</p>
+
+<h2>How many sources confirm a credit</h2>
+<table><tr><td>1 source</td><td class="n">3357</td><td class="n">68%</td><td class="w"><span class="bar"><i style="width:68.20398212108898%"></i></span></td></tr><tr><td>2 sources</td><td class="n">1120</td><td class="n">23%</td><td class="w"><span class="bar"><i style="width:22.754977651361237%"></i></span></td></tr><tr><td>3 sources</td><td class="n">440</td><td class="n">9%</td><td class="w"><span class="bar"><i style="width:8.939455505891914%"></i></span></td></tr><tr><td>4 or more</td><td class="n">5</td><td class="n">0%</td><td class="w"><span class="bar"><i style="width:0.10158472165786266%"></i></span></td></tr></table>
+
+<h2>By role</h2>
+<table><tr><th>Role</th><th class="n">Credits</th><th class="n">Confirmed by 2+</th><th></th></tr>
+<tr><td>writer</td><td class="n">1870</td><td class="n">37%</td><td class="w"><span class="bar"><i style="width:36.898395721925134%"></i></span></td></tr>
+<tr><td>producer</td><td class="n">1053</td><td class="n">32%</td><td class="w"><span class="bar"><i style="width:32.47863247863248%"></i></span></td></tr>
+<tr><td>performer</td><td class="n">834</td><td class="n">27%</td><td class="w"><span class="bar"><i style="width:27.098321342925658%"></i></span></td></tr>
+<tr><td>vocals</td><td class="n">346</td><td class="n">21%</td><td class="w"><span class="bar"><i style="width:21.38728323699422%"></i></span></td></tr>
+<tr><td>mixing</td><td class="n">326</td><td class="n">25%</td><td class="w"><span class="bar"><i style="width:24.846625766871167%"></i></span></td></tr>
+<tr><td>recording engineer</td><td class="n">243</td><td class="n">23%</td><td class="w"><span class="bar"><i style="width:22.633744855967077%"></i></span></td></tr>
+<tr><td>featuring</td><td class="n">214</td><td class="n">45%</td><td class="w"><span class="bar"><i style="width:44.85981308411215%"></i></span></td></tr>
+<tr><td>remixer</td><td class="n">36</td><td class="n">3%</td><td class="w"><span class="bar"><i style="width:2.7777777777777777%"></i></span></td></tr></table>
+<p class="meta">Unreleased songs usually have one source only (the fan wiki), so their credits are rarely confirmed.</p>
+
+<h2>Recordings</h2>
+<table>
+<tr><td>released</td><td class="n">415</td><td class="meta">of which 50 found only on a wiki (not in MusicBrainz)</td></tr>
+<tr><td>unreleased · leaked</td><td class="n">295</td><td class="meta">the wiki page is in the “Leaked songs” category</td></tr>
+<tr><td>unreleased · not leaked</td><td class="n">78</td><td class="meta">known by title and credits only</td></tr>
+
+</table>
+
+
+<h2>People</h2>
+<table><tr><td>MusicBrainz</td><td class="n">521</td></tr><tr><td>Discogs only</td><td class="n">44</td></tr><tr><td>wiki only</td><td class="n">178</td></tr><tr><td>manual</td><td class="n">1</td></tr>
+<tr><td>linked to Wikidata</td><td class="n">344</td></tr></table>
+
+<h2>Same person, different names (125)</h2>
+<p>Sources often credit the same person differently: the wiki writes the legal name, MusicBrainz the stage name.
+69 other names were found automatically through Wikidata (birth name, pseudonym, aliases; two different Wikidata items are never merged),
+31 through MusicBrainz aliases, 51 come from a manual list. The best-known name is shown.</p>
+<details><summary>Show all merges</summary>
+<table><tr><th>Shown as</th><th>Also credited as</th><th>How found</th></tr>
+<tr><td><a href="person/a-g-cook.html">A. G. Cook</a></td><td>Alex Cook</td><td class="meta">Wikidata</td></tr>
+<tr><td><a href="person/aaron-joseph-aguilar.html">Aaron Joseph Aguilar</a></td><td>Aaron Joseph</td><td class="meta">MusicBrainz, manual list</td></tr>
+<tr><td><a href="person/afrojack.html">Afrojack</a></td><td>Nick van de Wall</td><td class="meta">manual list</td></tr>
+<tr><td><a href="person/alexander-soifer.html">Alexander Soifer</a></td><td>Alex Soifer</td><td class="meta">manual list</td></tr>
+<tr><td><a href="person/alexander-sowinski.html">Alexander Sowinski</a></td><td>Alex Sowinski</td><td class="meta">MusicBrainz</td></tr>
+<tr><td><a href="person/alexandre-pierre-henri-teiller.html">Alexandre Teiller</a></td><td>Alexandre Pierre Henri Teiller</td><td class="meta">manual list</td></tr>
+<tr><td><a href="person/amy-allen.html">Amy Allen</a></td><td>Ammy Allen</td><td class="meta">manual list</td></tr>
+<tr><td><a href="person/andrew-watt.html">Andrew Watt</a></td><td>Andrew Wotman</td><td class="meta">Wikidata, manual list</td></tr>
+<tr><td><a href="person/andrew-wyatt.html">Andrew Wyatt</a></td><td>Andrew Blakemore</td><td class="meta">Wikidata</td></tr>
+<tr><td><a href="person/anoo-bhagavan.html">Anoo Bhagavan</a></td><td>Anoo Bhagava</td><td class="meta">manual list</td></tr>
+<tr><td><a href="person/arca.html">Arca</a></td><td>Alejandra Ghersi</td><td class="meta">Wikidata</td></tr>
+<tr><td><a href="person/ariel-pink.html">Ariel Pink</a></td><td>Ariel Rosenberg</td><td class="meta">Wikidata</td></tr>
+<tr><td><a href="person/arthur-marques.html">Arthur Marques</a></td><td>Arthur Magno Simões Marques</td><td class="meta">Wikidata, MusicBrainz</td></tr>
+<tr><td><a href="person/bart-schoudel.html">Bart Schoudel</a></td><td>Bart Shoudel</td><td class="meta">manual list</td></tr>
+<tr><td><a href="person/ben-billions.html">Ben Billions</a></td><td>Ben Diehl</td><td class="meta">Wikidata, manual list</td></tr>
+<tr><td><a href="person/benny-blanco.html">benny blanco</a></td><td>Benjamin Levin</td><td class="meta">Wikidata</td></tr>
+<tr><td><a href="person/bibi-bourelly.html">Bibi Bourelly</a></td><td>Badrilla Bourelly</td><td class="meta">Wikidata</td></tr>
+<tr><td><a href="person/big-freedia.html">Big Freedia</a></td><td>Freddie Ross Jr.</td><td class="meta">MusicBrainz</td></tr>
+<tr><td><a href="person/billie-eilish.html">Billie Eilish</a></td><td>Billie O'Connell</td><td class="meta">Wikidata</td></tr>
+<tr><td><a href="person/bladee.html">Bladee</a></td><td>Benjamin Reichwald</td><td class="meta">Wikidata</td></tr>
+<tr><td><a href="person/dev-hynes.html">Blood Orange</a></td><td>Dev Hynes</td><td class="meta">Wikidata</td></tr>
+<tr><td><a href="person/bloodpop.html">BloodPop®</a></td><td>Blood Diamonds</td><td class="meta">Wikidata</td></tr>
+<tr><td><a href="person/burns.html">BURNS</a></td><td>Matthew Burns</td><td class="meta">manual list</td></tr>
+<tr><td><a href="person/cardi-b.html">Cardi B</a></td><td>Belcalis Almanzar</td><td class="meta">Wikidata</td></tr>
+<tr><td><a href="person/caro-beatrix-maurin.html">Caro Béatrix Maurin</a></td><td>Caroline Beatrix Maurin</td><td class="meta">MusicBrainz</td></tr>
+<tr><td><a href="person/cashmere-cat.html">Cashmere Cat</a></td><td>Magnus August Høiberg</td><td class="meta">MusicBrainz</td></tr>
+<tr><td><a href="person/cecile-believe.html">Cecile Believe</a></td><td>Caila Thompson-Hannant</td><td class="meta">Wikidata</td></tr>
+<tr><td><a href="person/charles-cyril-andre-teiller.html">Charles Teiller</a></td><td>Charles Andre</td><td class="meta">manual list</td></tr>
+<tr><td><a href="person/chordz.html">Chordz</a></td><td>Marlonwiththeglasses, Marlon Barrow</td><td class="meta">manual list</td></tr>
+<tr><td><a href="person/christine-and-the-queens.html">Christine and the Queens</a></td><td>Rahim Redcar</td><td class="meta">MusicBrainz</td></tr>
+<tr><td><a href="person/christopher-cummings.html">Christopher Cummings</a></td><td>Zou Deon</td><td class="meta">MusicBrainz</td></tr>
+<tr><td><a href="person/cirkut.html">Cirkut</a></td><td>Henry Walter</td><td class="meta">Wikidata</td></tr>
+<tr><td><a href="person/cissi-efraimsson.html">Cissi Efraimsson</a></td><td>Cecilia Efraimsson</td><td class="meta">manual list</td></tr>
+<tr><td><a href="person/clairo.html">Clairo</a></td><td>Claire Cottrill</td><td class="meta">MusicBrainz</td></tr>
+<tr><td><a href="person/cosha.html">Cosha</a></td><td>Cassia O'Reilly</td><td class="meta">Wikidata</td></tr>
+<tr><td><a href="person/cupcakke.html">cupcakKe</a></td><td>Elizabeth Harris</td><td class="meta">Wikidata</td></tr>
+<tr><td><a href="person/d-mob.html">D Mob</a></td><td>DannyD</td><td class="meta">MusicBrainz</td></tr>
+<tr><td><a href="person/daniel-aslet.html">Daniel Aslet</a></td><td>Dan Aslet</td><td class="meta">manual list</td></tr>
+<tr><td><a href="person/digital-farm-animals.html">Digital Farm Animals</a></td><td>Nicholas James Gale</td><td class="meta">Wikidata</td></tr>
+<tr><td><a href="person/diplo.html">Diplo</a></td><td>Thomas Wesley, Thomas Pentz</td><td class="meta">Wikidata, manual list</td></tr>
+<tr><td><a href="person/dj-sonikku.html">DJ Sonikku</a></td><td>SONNIKU</td><td class="meta">manual list</td></tr>
+<tr><td><a href="person/ukasz-gottwald.html">Dr. Luke</a></td><td>Łukasz Gottwald, Made in China</td><td class="meta">Wikidata</td></tr>
+<tr><td><a href="person/el-guincho.html">El Guincho</a></td><td>Pablo Díaz-Reixa</td><td class="meta">MusicBrainz</td></tr>
+<tr><td><a href="person/eric-scoggins.html">Eric Scoggins</a></td><td>Logan Eze</td><td class="meta">MusicBrainz, manual list</td></tr>
+<tr><td><a href="person/finn-keane.html">Finn Keane</a></td><td>EASYFUN</td><td class="meta">Wikidata</td></tr>
+<tr><td><a href="person/finneas.html">FINNEAS</a></td><td>Finneas O'Connell</td><td class="meta">Wikidata</td></tr>
+<tr><td><a href="person/flume.html">Flume</a></td><td>Harley Streten</td><td class="meta">MusicBrainz</td></tr>
+<tr><td><a href="person/fred-again.html">Fred again..</a></td><td>Fred Gibson</td><td class="meta">Wikidata</td></tr>
+<tr><td><a href="person/fredrik-berger.html">Fredrik Berger</a></td><td>Fedrik Berger</td><td class="meta">manual list</td></tr>
+<tr><td><a href="person/french-montana.html">French Montana</a></td><td>Karim Kharbouch</td><td class="meta">Wikidata</td></tr>
+<tr><td><a href="person/gesaffelstein.html">Gesaffelstein</a></td><td>Mike Levy</td><td class="meta">Wikidata</td></tr>
+<tr><td><a href="person/god-s-paparazzi.html">God's Paparazzi</a></td><td>God's Papparazi</td><td class="meta">manual list</td></tr>
+<tr><td><a href="person/hannah-diamond.html">Hannah Diamond</a></td><td>Hannah Amond</td><td class="meta">Wikidata</td></tr>
+<tr><td><a href="person/happy-perez.html">Happy Perez</a></td><td>Nathan Perez</td><td class="meta">Wikidata</td></tr>
+<tr><td><a href="person/harl.html">Harlœ</a></td><td>Jessica Karpov</td><td class="meta">MusicBrainz, manual list</td></tr>
+<tr><td><a href="person/hatsune-miku.html">Hatsune Miku</a></td><td>初音ミク</td><td class="meta">Wikidata</td></tr>
+<tr><td><a href="person/hudson-mohawke.html">Hudson Mohawke</a></td><td>Ross Birchard</td><td class="meta">Wikidata</td></tr>
+<tr><td><a href="person/ian-kirkpatrick.html">Ian Kirkpatrick</a></td><td>Erik Kirkpatrick</td><td class="meta">manual list</td></tr>
+<tr><td><a href="person/ilya.html">ILYA</a></td><td>Ilya Salmanzadeh</td><td class="meta">Wikidata</td></tr>
+<tr><td><a href="person/j-zus-million.html">J£ZUS MILLION</a></td><td>Joseph Zucco</td><td class="meta">manual list</td></tr>
+<tr><td><a href="person/jacob-kasher.html">Jacob Kasher</a></td><td>Jkash</td><td class="meta">Wikidata</td></tr>
+<tr><td><a href="person/jasper-harris.html">Jasper Harris</a></td><td>Jasoer Harris</td><td class="meta">manual list</td></tr>
+<tr><td><a href="person/jesse-saint-john.html">Jesse Saint John</a></td><td>Jesse St. John Geller</td><td class="meta">MusicBrainz</td></tr>
+<tr><td><a href="person/jim-e-stack.html">Jim‐E Stack</a></td><td>James Stack</td><td class="meta">manual list</td></tr>
+<tr><td><a href="person/johnathan-pashayan.html">Johnathan Pashayan</a></td><td>Johnathan Jean-Luc Pashayan</td><td class="meta">manual list</td></tr>
+<tr><td><a href="person/jozzy.html">Jozzy</a></td><td>Jocelyn Donald</td><td class="meta">Wikidata</td></tr>
+<tr><td><a href="person/klenord-raphael.html">Kleonard Raphael</a></td><td>Klenord Raphael</td><td class="meta">manual list</td></tr>
+<tr><td><a href="person/kucka.html">KUČKA</a></td><td>Laura Lowther</td><td class="meta">Wikidata, manual list</td></tr>
+<tr><td><a href="person/kyary-pamyu-pamyu.html">Kyary Pamyu Pamyu</a></td><td>きゃりーぱみゅぱみゅ</td><td class="meta">Wikidata</td></tr>
+<tr><td><a href="person/lauv.html">Lauv</a></td><td>Ari Leff</td><td class="meta">MusicBrainz</td></tr>
+<tr><td><a href="person/kalifa.html">Le1f</a></td><td>Kalifa, Khalif Diouf</td><td class="meta">MusicBrainz</td></tr>
+<tr><td><a href="person/leland.html">Leland</a></td><td>Brett McLaughlin</td><td class="meta">MusicBrainz</td></tr>
+<tr><td><a href="person/lil-aaron.html">lil aaron</a></td><td>Aaron Jennings</td><td class="meta">MusicBrainz</td></tr>
+<tr><td><a href="person/lil-yachty.html">Lil Yachty</a></td><td>Miles McCollum</td><td class="meta">Wikidata</td></tr>
+<tr><td><a href="person/desembra.html">Linus Nordstrom</a></td><td>Desembra</td><td class="meta">manual list</td></tr>
+<tr><td><a href="person/liz.html">LIZ</a></td><td>Elizabeth Abrams</td><td class="meta">Wikidata</td></tr>
+<tr><td><a href="person/lostboy.html">Lostboy</a></td><td>LOSTBOY</td><td class="meta">manual list</td></tr>
+<tr><td><a href="person/lotus-iv.html">Lotus IV</a></td><td>Linus Wiklund</td><td class="meta">Wikidata</td></tr>
+<tr><td><a href="person/madeon.html">Madeon</a></td><td>Hugo Pierre Leclercq</td><td class="meta">Wikidata</td></tr>
+<tr><td><a href="person/margo-xs.html">Margo XS</a></td><td>Margo Wildman</td><td class="meta">MusicBrainz</td></tr>
+<tr><td><a href="person/mark-stent.html">Mark “Spike” Stent</a></td><td>Mark Stent</td><td class="meta">Wikidata</td></tr>
+<tr><td><a href="person/melanie-c.html">Melanie C</a></td><td>Melanie Chisholm</td><td class="meta">Wikidata</td></tr>
+<tr><td><a href="person/michael-chapman.html">Mike Chapman</a></td><td>Michael Chapman</td><td class="meta">manual list</td></tr>
+<tr><td><a href="person/mikkel-storleer-eriksen.html">Mikkel Storleer Eriksen</a></td><td>Mikkel S. Eriksen</td><td class="meta">Wikidata</td></tr>
+<tr><td><a href="person/mndr.html">MNDR</a></td><td>Amanda Warner</td><td class="meta">Wikidata, manual list</td></tr>
+<tr><td><a href="person/m.html">MØ</a></td><td>Karen Marie Ørsted</td><td class="meta">MusicBrainz</td></tr>
+<tr><td><a href="person/mura-masa.html">Mura Masa</a></td><td>Alex Crossan</td><td class="meta">Wikidata</td></tr>
+<tr><td><a href="person/namie-amuro.html">Namie Amuro</a></td><td>安室奈美恵</td><td class="meta">Wikidata</td></tr>
+<tr><td><a href="person/nat-dunn.html">Nat Dunn</a></td><td>Natalie Dunn</td><td class="meta">manual list</td></tr>
+<tr><td><a href="person/naughty-boy.html">Naughty Boy</a></td><td>Shahid Khan</td><td class="meta">Wikidata</td></tr>
+<tr><td><a href="person/o.html">Nömak</a></td><td>Ö, Nicolas Petitfrere</td><td class="meta">manual list</td></tr>
+<tr><td><a href="person/daniel-lopatin.html">Oneohtrix Point Never</a></td><td>Daniel Lopatin</td><td class="meta">Wikidata</td></tr>
+<tr><td><a href="person/pablo-luiz-bispo.html">Pablo Luiz Bispo</a></td><td>Pablo Bispo</td><td class="meta">Wikidata</td></tr>
+<tr><td><a href="person/benjamin-keating.html">Palmistry</a></td><td>Benjamin Keating</td><td class="meta">manual list</td></tr>
+<tr><td><a href="person/jordan-thorpe.html">Pardison Fontaine</a></td><td>Jordan Thorpe</td><td class="meta">MusicBrainz</td></tr>
+<tr><td><a href="person/peter-karlsson.html">Peter Karlsson</a></td><td>Peter Carlsson</td><td class="meta">manual list</td></tr>
+<tr><td><a href="person/peter-wade-keusch.html">Peter Wade</a></td><td>Peter Keusch</td><td class="meta">manual list</td></tr>
+<tr><td><a href="person/hyd.html">QT</a></td><td>Hyd</td><td class="meta">Wikidata</td></tr>
+<tr><td><a href="person/rami.html">Rami Yacoub</a></td><td>Rami</td><td class="meta">Wikidata</td></tr>
+<tr><td><a href="person/raye.html">RAYE</a></td><td>Rachel Keen</td><td class="meta">MusicBrainz</td></tr>
+<tr><td><a href="person/richard-biff-stannard.html">Richard “Biff” Stannard</a></td><td>Richard Stannard</td><td class="meta">Wikidata</td></tr>
+<tr><td><a href="person/robin-fredriksson.html">Robin Fredriksson</a></td><td>Robin Fredrickson</td><td class="meta">manual list</td></tr>
+<tr><td><a href="person/robopop.html">Robopop</a></td><td>Daniel Omelio</td><td class="meta">Wikidata</td></tr>
+<tr><td><a href="person/rollo.html">Rollo</a></td><td>Roland Spreckley</td><td class="meta">manual list</td></tr>
+<tr><td><a href="person/rostam.html">Rostam</a></td><td>Rostam Batmanglij</td><td class="meta">MusicBrainz</td></tr>
+<tr><td><a href="person/sadpony.html">SADPONY</a></td><td>Jeremiah Raisen</td><td class="meta">Wikidata</td></tr>
+<tr><td><a href="person/sasha-sloan.html">Sasha Sloan</a></td><td>Alexandra Yatchenko</td><td class="meta">Wikidata, manual list</td></tr>
+<tr><td><a href="person/sigala.html">Sigala</a></td><td>Bruce Fielder</td><td class="meta">Wikidata</td></tr>
+<tr><td><a href="person/nolan-lambroza.html">Sir Nolan</a></td><td>Nolan Lambroza</td><td class="meta">manual list</td></tr>
+<tr><td><a href="person/snob-scrilla.html">Snob Scrilla</a></td><td>Sean Mullins</td><td class="meta">manual list</td></tr>
+<tr><td><a href="person/sophie.html">SOPHIE</a></td><td>Sophie Long</td><td class="meta">MusicBrainz</td></tr>
+<tr><td><a href="person/sorana.html">SORANA</a></td><td>Sorana Păcurar</td><td class="meta">Wikidata</td></tr>
+<tr><td><a href="person/starrah.html">Starrah</a></td><td>Brittany Hazzard</td><td class="meta">Wikidata</td></tr>
+<tr><td><a href="person/style-of-eye.html">Style of Eye</a></td><td>Linus Eklöw</td><td class="meta">Wikidata</td></tr>
+<tr><td><a href="person/kurtis-mckenzie.html">The Arcade</a></td><td>Kurtis McKenzie</td><td class="meta">MusicBrainz</td></tr>
+<tr><td><a href="person/the-dare.html">The Dare</a></td><td>Harrison Smith</td><td class="meta">Wikidata</td></tr>
+<tr><td><a href="person/tiesto.html">Tiësto</a></td><td>Tijs Verwest</td><td class="meta">Wikidata, MusicBrainz</td></tr>
+<tr><td><a href="person/tor-hermansen.html">Tor Hermansen</a></td><td>Tor Erik Hermansen</td><td class="meta">manual list</td></tr>
+<tr><td><a href="person/ty-dolla-ign.html">Ty Dolla $ign</a></td><td>Ty Dolla Sign</td><td class="meta">Wikidata</td></tr>
+<tr><td><a href="person/umru.html">umru</a></td><td>Jaan Umru Rothenberg</td><td class="meta">Wikidata, manual list</td></tr>
+<tr><td><a href="person/victor-o.html">Victor O</a></td><td>Emmanuel Valere</td><td class="meta">MusicBrainz</td></tr>
+<tr><td><a href="person/whethan.html">Whethan</a></td><td>Ethan Snoreck</td><td class="meta">Wikidata</td></tr>
+<tr><td><a href="person/yaeji.html">Yaeji</a></td><td>Katherine Yaeji Lee</td><td class="meta">manual list</td></tr>
+<tr><td><a href="person/yasutaka-nakata.html">Yasutaka Nakata</a></td><td>中田ヤスタカ</td><td class="meta">Wikidata</td></tr>
+<tr><td><a href="person/yung-lean.html">Yung Lean</a></td><td>Jonatan Leandoer Håstad</td><td class="meta">Wikidata</td></tr></table>
+</details>
+
+<h2>Credits without a source (0)</h2>
+<p>None: every credit has at least one source. Roles that were once added by hand (e.g. Life Sim on “Lipgloss”) are now confirmed by MusicBrainz, Discogs or a wiki.</p>
+<ul></ul>
+
+<h2>Known limitations</h2>
+<ul>
+<li>Leak status comes from wiki categories and page text, not from listening; SOPHIE Wiki often does not state it.</li>
+<li>Songs are matched across sources by title (without “feat.” and brackets). Different songs with the same title can be joined by mistake.</li>
+<li>A person is matched by name. Two people with the same name would become one; one person under two names stays two unless Wikidata or the manual list links them.</li>
+<li>Work with no page on either wiki and no MusicBrainz entry is missing — e.g. SOPHIE's work for Rihanna.</li>
+<li>Remixes are linked to the original by title only, and only for the same artist.</li>
+<li>Some wiki credits give a first name only; such a person cannot be identified or linked to other sources.</li>
+<li>Wiki credits are split into names at commas, “&amp;” and “and”; duo names that contain them are protected by a list (e.g. “Jack &amp; Coke”), a duo missing from that list would be split into two people.</li>
+<li>Page addresses are kept in <code>data/ids.json</code>: an address once given to a person or a track never moves to another one, even after merges.</li>
+</ul>
+</main>
+<footer>Data: MusicBrainz (CC0), Discogs, Wikidata (CC0), Charli XCX Wiki and SOPHIE Wiki (CC BY-SA 3.0).
+Student project for <i>Data Semantics for Arts</i>, University of Genoa.</footer>
+</body>
+</html>

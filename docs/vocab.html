@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Vocabulary — Charli XCX collaboration map</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="The mc: vocabulary: classes and properties added to schema.org for unreleased recordings, credits and their provenance.">
+<link rel="canonical" href="https://wauxi.github.io/charli-map/vocab">
+<meta property="og:title" content="Vocabulary">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wauxi.github.io/charli-map/vocab">
+<meta property="og:site_name" content="Charli XCX collaboration map">
+<meta property="og:description" content="The mc: vocabulary: classes and properties added to schema.org for unreleased recordings, credits and their provenance.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="alternate" type="text/turtle" href="vocab.ttl">
+<script type="application/ld+json">
+{
+  "@context": {
+    "@vocab": "https://schema.org/",
+    "mc": "https://wauxi.github.io/charli-map/vocab#",
+    "prov": "http://www.w3.org/ns/prov#",
+    "sameAs": {
+      "@type": "@id"
+    },
+    "url": {
+      "@type": "@id"
+    },
+    "citation": {
+      "@type": "@id"
+    },
+    "datePublished": {
+      "@type": "http://www.w3.org/2001/XMLSchema#gYear"
+    },
+    "dateCreated": {
+      "@type": "http://www.w3.org/2001/XMLSchema#gYear"
+    }
+  },
+  "@id": "https://wauxi.github.io/charli-map/vocab",
+  "@type": "WebPage",
+  "name": "mc: vocabulary",
+  "description": "Classes and properties added to schema.org.",
+  "url": "https://wauxi.github.io/charli-map/vocab",
+  "isPartOf": {
+    "@id": "https://wauxi.github.io/charli-map/"
+  }
+}
+</script>
+</head>
+<body>
+<nav><a href="index.html">Home</a><a href="graph.html">Graph</a><a href="people.html">People</a><a href="tracks.html">Tracks</a><a href="sparql.html">SPARQL</a><a href="vocab.html" class="on">Vocabulary</a><a href="data.html">Data & quality</a></nav>
+<main>
+<h1>Music Collaboration vocabulary (mc)</h1>
+<p>Extension of schema.org for unreleased recordings, credit roles and the provenance of credits around Charli XCX, A. G. Cook and SOPHIE.</p>
+<p class="meta">Namespace <code>https://wauxi.github.io/charli-map/vocab#</code> (prefix <code>mc:</code>) · download as <a href="vocab.ttl">Turtle</a> ·
+everything else comes from <a href="https://schema.org/" target="_blank" rel="noopener noreferrer">schema.org</a> and <a href="https://www.w3.org/TR/prov-o/" target="_blank" rel="noopener noreferrer">PROV-O</a>.</p>
+<p class="meta">Contents: <a href="#UnreleasedRecording">UnreleasedRecording</a> · <a href="#LeakedRecording">LeakedRecording</a> · <a href="#UnleakedRecording">UnleakedRecording</a> · <a href="#Credit">Credit</a> · <a href="#PerformerCredit">PerformerCredit</a> · <a href="#FeaturingCredit">FeaturingCredit</a> · <a href="#ProducerCredit">ProducerCredit</a> · <a href="#WriterCredit">WriterCredit</a> · <a href="#RemixerCredit">RemixerCredit</a> · <a href="#MixingCredit">MixingCredit</a> · <a href="#RecordingEngineerCredit">RecordingEngineerCredit</a> · <a href="#VocalCredit">VocalCredit</a> · <a href="#Era">Era</a> · <a href="#hasCredit">hasCredit</a> · <a href="#creditedAgent">creditedAgent</a> · <a href="#featuredArtist">featuredArtist</a> · <a href="#remixer">remixer</a> · <a href="#collaboratedWith">collaboratedWith</a> · <a href="#era">era</a></p>
+<h2>Classes (13)</h2>
+<section class="term" id="UnreleasedRecording">
+<h3><code>mc:UnreleasedRecording</code> <span class="meta">— Unreleased recording</span></h3>
+<p>A recording that was never officially released by the artist.</p>
+<table class="kv"><tr><th>subclass of</th><td><a href="https://schema.org/MusicRecording" target="_blank" rel="noopener noreferrer"><code>schema:MusicRecording</code></a></td></tr><tr><th>subclasses</th><td><a href="#LeakedRecording"><code>mc:LeakedRecording</code></a>, <a href="#UnleakedRecording"><code>mc:UnleakedRecording</code></a></td></tr></table>
+<p class="meta"><code>https://wauxi.github.io/charli-map/vocab#UnreleasedRecording</code> · used 373 times in the data</p>
+</section>
+<section class="term" id="LeakedRecording">
+<h3><code>mc:LeakedRecording</code> <span class="meta">— Leaked recording</span></h3>
+<p>An unreleased recording whose audio (full or snippet) circulated publicly without an official release.</p>
+<table class="kv"><tr><th>subclass of</th><td><a href="#UnreleasedRecording"><code>mc:UnreleasedRecording</code></a></td></tr><tr><th>disjoint with</th><td><a href="#UnleakedRecording"><code>mc:UnleakedRecording</code></a></td></tr></table>
+<p class="meta"><code>https://wauxi.github.io/charli-map/vocab#LeakedRecording</code> · used 295 times in the data</p>
+</section>
+<section class="term" id="UnleakedRecording">
+<h3><code>mc:UnleakedRecording</code> <span class="meta">— Unleaked recording</span></h3>
+<p>An unreleased recording known only by its title or credits; the audio has not circulated.</p>
+<table class="kv"><tr><th>subclass of</th><td><a href="#UnreleasedRecording"><code>mc:UnreleasedRecording</code></a></td></tr><tr><th>disjoint with</th><td><a href="#LeakedRecording"><code>mc:LeakedRecording</code></a></td></tr></table>
+<p class="meta"><code>https://wauxi.github.io/charli-map/vocab#UnleakedRecording</code> · used 78 times in the data</p>
+</section>
+<section class="term" id="Credit">
+<h3><code>mc:Credit</code> <span class="meta">— Credit</span></h3>
+<p>The participation of one agent in one recording in one role, with the source the fact comes from.</p>
+<table class="kv"><tr><th>subclass of</th><td><a href="http://www.w3.org/ns/prov#Attribution" target="_blank" rel="noopener noreferrer"><code>prov:Attribution</code></a></td></tr><tr><th>subclasses</th><td><a href="#PerformerCredit"><code>mc:PerformerCredit</code></a>, <a href="#FeaturingCredit"><code>mc:FeaturingCredit</code></a>, <a href="#ProducerCredit"><code>mc:ProducerCredit</code></a>, <a href="#WriterCredit"><code>mc:WriterCredit</code></a>, <a href="#RemixerCredit"><code>mc:RemixerCredit</code></a>, <a href="#MixingCredit"><code>mc:MixingCredit</code></a>, <a href="#RecordingEngineerCredit"><code>mc:RecordingEngineerCredit</code></a>, <a href="#VocalCredit"><code>mc:VocalCredit</code></a></td></tr></table>
+<p class="meta"><code>https://wauxi.github.io/charli-map/vocab#Credit</code></p>
+</section>
+<section class="term" id="PerformerCredit">
+<h3><code>mc:PerformerCredit</code> <span class="meta">— Performer credit</span></h3>
+<p>The main artist the recording is released (or, if unreleased, listed) under.</p>
+<table class="kv"><tr><th>subclass of</th><td><a href="#Credit"><code>mc:Credit</code></a></td></tr></table>
+<p class="meta"><code>https://wauxi.github.io/charli-map/vocab#PerformerCredit</code> · used 834 times in the data</p>
+</section>
+<section class="term" id="FeaturingCredit">
+<h3><code>mc:FeaturingCredit</code> <span class="meta">— Featuring credit</span></h3>
+<p>A guest artist named after “feat.”, not the main artist of the recording.</p>
+<table class="kv"><tr><th>subclass of</th><td><a href="#Credit"><code>mc:Credit</code></a></td></tr></table>
+<p class="meta"><code>https://wauxi.github.io/charli-map/vocab#FeaturingCredit</code> · used 214 times in the data</p>
+</section>
+<section class="term" id="ProducerCredit">
+<h3><code>mc:ProducerCredit</code> <span class="meta">— Producer credit</span></h3>
+<p>Who produced the recording: made or directed its sound, including co-producers and programming.</p>
+<table class="kv"><tr><th>subclass of</th><td><a href="#Credit"><code>mc:Credit</code></a></td></tr></table>
+<p class="meta"><code>https://wauxi.github.io/charli-map/vocab#ProducerCredit</code> · used 1053 times in the data</p>
+</section>
+<section class="term" id="WriterCredit">
+<h3><code>mc:WriterCredit</code> <span class="meta">— Writer credit</span></h3>
+<p>Who wrote the song: music or lyrics. In the direct markup this person is the schema:composer of the composition.</p>
+<table class="kv"><tr><th>subclass of</th><td><a href="#Credit"><code>mc:Credit</code></a></td></tr></table>
+<p class="meta"><code>https://wauxi.github.io/charli-map/vocab#WriterCredit</code> · used 1870 times in the data</p>
+</section>
+<section class="term" id="RemixerCredit">
+<h3><code>mc:RemixerCredit</code> <span class="meta">— Remixer credit</span></h3>
+<p>Who made a new version (remix) out of an existing recording.</p>
+<table class="kv"><tr><th>subclass of</th><td><a href="#Credit"><code>mc:Credit</code></a></td></tr></table>
+<p class="meta"><code>https://wauxi.github.io/charli-map/vocab#RemixerCredit</code> · used 36 times in the data</p>
+</section>
+<section class="term" id="MixingCredit">
+<h3><code>mc:MixingCredit</code> <span class="meta">— Mixing credit</span></h3>
+<p>Who mixed the finished parts of the recording together.</p>
+<table class="kv"><tr><th>subclass of</th><td><a href="#Credit"><code>mc:Credit</code></a></td></tr></table>
+<p class="meta"><code>https://wauxi.github.io/charli-map/vocab#MixingCredit</code> · used 326 times in the data</p>
+</section>
+<section class="term" id="RecordingEngineerCredit">
+<h3><code>mc:RecordingEngineerCredit</code> <span class="meta">— Recording engineer credit</span></h3>
+<p>Who recorded or engineered the sound in the studio.</p>
+<table class="kv"><tr><th>subclass of</th><td><a href="#Credit"><code>mc:Credit</code></a></td></tr></table>
+<p class="meta"><code>https://wauxi.github.io/charli-map/vocab#RecordingEngineerCredit</code> · used 243 times in the data</p>
+</section>
+<section class="term" id="VocalCredit">
+<h3><code>mc:VocalCredit</code> <span class="meta">— Vocal credit</span></h3>
+<p>Whose voice is heard, where a source states it separately, whether or not the person is named as an artist.</p>
+<table class="kv"><tr><th>subclass of</th><td><a href="#Credit"><code>mc:Credit</code></a></td></tr></table>
+<p class="meta"><code>https://wauxi.github.io/charli-map/vocab#VocalCredit</code> · used 346 times in the data</p>
+</section>
+<section class="term" id="Era">
+<h3><code>mc:Era</code> <span class="meta">— Era</span></h3>
+<p>A period of an artist's work, usually named after the album it led to (e.g. the Brat era).</p>
+
+<p class="meta"><code>https://wauxi.github.io/charli-map/vocab#Era</code> · used 8 times in the data</p>
+</section>
+<h2>Properties (6)</h2>
+<section class="term" id="hasCredit">
+<h3><code>mc:hasCredit</code> <span class="meta">— has credit</span></h3>
+
+<table class="kv"><tr><th>subproperty of</th><td><a href="http://www.w3.org/ns/prov#qualifiedAttribution" target="_blank" rel="noopener noreferrer"><code>prov:qualifiedAttribution</code></a></td></tr><tr><th>domain</th><td><a href="https://schema.org/MusicRecording" target="_blank" rel="noopener noreferrer"><code>schema:MusicRecording</code></a></td></tr><tr><th>range</th><td><a href="#Credit"><code>mc:Credit</code></a></td></tr></table>
+<p class="meta"><code>https://wauxi.github.io/charli-map/vocab#hasCredit</code> · used 4922 times in the data</p>
+</section>
+<section class="term" id="creditedAgent">
+<h3><code>mc:creditedAgent</code> <span class="meta">— credited agent</span> <span class="tag">FunctionalProperty</span></h3>
+<p>The person or group the credit is about (schema:Person or schema:MusicGroup).</p>
+<table class="kv"><tr><th>subproperty of</th><td><a href="http://www.w3.org/ns/prov#agent" target="_blank" rel="noopener noreferrer"><code>prov:agent</code></a></td></tr><tr><th>domain</th><td><a href="#Credit"><code>mc:Credit</code></a></td></tr><tr><th>range</th><td><a href="http://www.w3.org/ns/prov#Agent" target="_blank" rel="noopener noreferrer"><code>prov:Agent</code></a></td></tr></table>
+<p class="meta"><code>https://wauxi.github.io/charli-map/vocab#creditedAgent</code> · used 4922 times in the data</p>
+</section>
+<section class="term" id="featuredArtist">
+<h3><code>mc:featuredArtist</code> <span class="meta">— featured artist</span></h3>
+<p>A guest artist on the recording.</p>
+<table class="kv"><tr><th>subproperty of</th><td><a href="https://schema.org/contributor" target="_blank" rel="noopener noreferrer"><code>schema:contributor</code></a></td></tr><tr><th>domain</th><td><a href="https://schema.org/MusicRecording" target="_blank" rel="noopener noreferrer"><code>schema:MusicRecording</code></a></td></tr><tr><th>range</th><td><a href="http://www.w3.org/ns/prov#Agent" target="_blank" rel="noopener noreferrer"><code>prov:Agent</code></a></td></tr></table>
+<p class="meta"><code>https://wauxi.github.io/charli-map/vocab#featuredArtist</code> · used 214 times in the data</p>
+</section>
+<section class="term" id="remixer">
+<h3><code>mc:remixer</code> <span class="meta">— remixer</span></h3>
+<p>Who made this remix.</p>
+<table class="kv"><tr><th>subproperty of</th><td><a href="https://schema.org/contributor" target="_blank" rel="noopener noreferrer"><code>schema:contributor</code></a></td></tr><tr><th>domain</th><td><a href="https://schema.org/MusicRecording" target="_blank" rel="noopener noreferrer"><code>schema:MusicRecording</code></a></td></tr><tr><th>range</th><td><a href="http://www.w3.org/ns/prov#Agent" target="_blank" rel="noopener noreferrer"><code>prov:Agent</code></a></td></tr></table>
+<p class="meta"><code>https://wauxi.github.io/charli-map/vocab#remixer</code> · used 36 times in the data</p>
+</section>
+<section class="term" id="collaboratedWith">
+<h3><code>mc:collaboratedWith</code> <span class="meta">— collaborated with</span> <span class="tag">SymmetricProperty</span></h3>
+<p>Two agents are credited on at least one common recording.</p>
+<table class="kv"><tr><th>domain</th><td><a href="http://www.w3.org/ns/prov#Agent" target="_blank" rel="noopener noreferrer"><code>prov:Agent</code></a></td></tr><tr><th>range</th><td><a href="http://www.w3.org/ns/prov#Agent" target="_blank" rel="noopener noreferrer"><code>prov:Agent</code></a></td></tr></table>
+<p class="meta"><code>https://wauxi.github.io/charli-map/vocab#collaboratedWith</code></p>
+</section>
+<section class="term" id="era">
+<h3><code>mc:era</code> <span class="meta">— era</span> <span class="tag">FunctionalProperty</span></h3>
+<p>The era in which a recording was made.</p>
+<table class="kv"><tr><th>domain</th><td><a href="https://schema.org/MusicRecording" target="_blank" rel="noopener noreferrer"><code>schema:MusicRecording</code></a></td></tr><tr><th>range</th><td><a href="#Era"><code>mc:Era</code></a></td></tr></table>
+<p class="meta"><code>https://wauxi.github.io/charli-map/vocab#era</code> · used 206 times in the data</p>
+</section>
+</main>
+<footer>Data: MusicBrainz (CC0), Discogs, Wikidata (CC0), Charli XCX Wiki and SOPHIE Wiki (CC BY-SA 3.0).
+Student project for <i>Data Semantics for Arts</i>, University of Genoa.</footer>
+</body>
+</html>

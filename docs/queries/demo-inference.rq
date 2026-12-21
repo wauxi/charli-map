@@ -1,0 +1,19 @@
+# Inference demo: facts that exist ONLY thanks to the vocabulary and inference.ru.
+# None of these is written in the pages (the same query before inference returns 0 for every row):
+# the pages state ProducerCredit, mc:creditedAgent, mc:remixer… and the rules derive the rest.
+PREFIX schema: <https://schema.org/>
+PREFIX mc:     <https://wauxi.github.io/charli-map/vocab#>
+PREFIX prov:   <http://www.w3.org/ns/prov#>
+PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:    <http://www.w3.org/2002/07/owl#>
+
+SELECT ?what (COUNT(*) AS ?count)
+WHERE {
+  { ?s a mc:Credit . BIND("mc:Credit (from ProducerCredit, WriterCredit … ⊑ mc:Credit)" AS ?what) }
+  UNION { ?s a prov:Attribution . BIND("prov:Attribution (mc:Credit ⊑ prov:Attribution)" AS ?what) }
+  UNION { ?s prov:agent ?o . BIND("prov:agent (mc:creditedAgent ⊑ prov:agent)" AS ?what) }
+  UNION { ?s schema:contributor ?o . BIND("schema:contributor (mc:remixer, mc:featuredArtist ⊑ schema:contributor)" AS ?what) }
+  UNION { ?s prov:qualifiedAttribution ?o . BIND("prov:qualifiedAttribution (mc:hasCredit ⊑ prov:qualifiedAttribution)" AS ?what) }
+}
+GROUP BY ?what
+ORDER BY DESC(?count)

@@ -1,0 +1,648 @@
+{
+  "note": "Roles missing from MusicBrainz and Discogs. source = the page that states the role; \"manual\" = no source found (then the credit has no prov:wasDerivedFrom).",
+  "credits": [
+    {
+      "track": "After the Afterparty",
+      "person": "SOPHIE",
+      "role": "writer",
+      "source": "https://charlixcx.fandom.com/wiki/After_the_Afterparty"
+    },
+    {
+      "track": "After the Afterparty",
+      "person": "SOPHIE",
+      "role": "producer",
+      "source": "https://charlixcx.fandom.com/wiki/After_the_Afterparty"
+    },
+    {
+      "track": "Secret (Shh)",
+      "person": "Jodie Harsh",
+      "role": "producer",
+      "source": "https://charlixcx.fandom.com/wiki/Secret_(Shh)"
+    },
+    {
+      "track": "Lipgloss",
+      "person": "A. G. Cook",
+      "role": "producer",
+      "source": "https://charlixcx.fandom.com/wiki/Lipgloss"
+    },
+    {
+      "track": "Out of My Head",
+      "person": "A. G. Cook",
+      "role": "producer",
+      "source": "https://charlixcx.fandom.com/wiki/Out_of_My_Head"
+    },
+    {
+      "track": "Trust",
+      "trackId": "933b25ad-9ec9-4215-b6f7-0aa5dad83049",
+      "person": "Hyd",
+      "role": "writer",
+      "source": "https://msmsmsm.fandom.com/wiki/Clearing_(HYD_album)"
+    },
+    {
+      "track": "Trust",
+      "trackId": "933b25ad-9ec9-4215-b6f7-0aa5dad83049",
+      "person": "SOPHIE",
+      "role": "writer",
+      "source": "https://msmsmsm.fandom.com/wiki/Clearing_(HYD_album)"
+    },
+    {
+      "track": "Trust",
+      "trackId": "933b25ad-9ec9-4215-b6f7-0aa5dad83049",
+      "person": "A. G. Cook",
+      "role": "writer",
+      "source": "https://msmsmsm.fandom.com/wiki/Clearing_(HYD_album)"
+    },
+    {
+      "track": "Trust",
+      "trackId": "933b25ad-9ec9-4215-b6f7-0aa5dad83049",
+      "person": "Caroline Polachek",
+      "role": "writer",
+      "source": "https://msmsmsm.fandom.com/wiki/Clearing_(HYD_album)"
+    },
+    {
+      "track": "Fallen Angel",
+      "trackId": "f4624ed1-de81-4069-b8c0-cfc402b522ff",
+      "person": "Hyd",
+      "role": "writer",
+      "source": "https://msmsmsm.fandom.com/wiki/Clearing_(HYD_album)"
+    },
+    {
+      "track": "Fallen Angel",
+      "trackId": "f4624ed1-de81-4069-b8c0-cfc402b522ff",
+      "person": "SOPHIE",
+      "role": "writer",
+      "source": "https://msmsmsm.fandom.com/wiki/Clearing_(HYD_album)"
+    },
+    {
+      "track": "Fallen Angel",
+      "trackId": "f4624ed1-de81-4069-b8c0-cfc402b522ff",
+      "person": "A. G. Cook",
+      "role": "writer",
+      "source": "https://msmsmsm.fandom.com/wiki/Clearing_(HYD_album)"
+    },
+    {
+      "track": "Fallen Angel",
+      "trackId": "f4624ed1-de81-4069-b8c0-cfc402b522ff",
+      "person": "Caroline Polachek",
+      "role": "writer",
+      "source": "https://msmsmsm.fandom.com/wiki/Clearing_(HYD_album)"
+    },
+    {
+      "track": "Fallen Angel",
+      "trackId": "f4624ed1-de81-4069-b8c0-cfc402b522ff",
+      "person": "Danny L Harle",
+      "role": "writer",
+      "source": "https://msmsmsm.fandom.com/wiki/Clearing_(HYD_album)"
+    },
+    {
+      "track": "So Clear",
+      "trackId": "98cca727-c9c9-4868-8e57-774d5dca6eb2",
+      "person": "Hyd",
+      "role": "writer",
+      "source": "https://msmsmsm.fandom.com/wiki/Clearing_(HYD_album)"
+    },
+    {
+      "track": "So Clear",
+      "trackId": "98cca727-c9c9-4868-8e57-774d5dca6eb2",
+      "person": "SOPHIE",
+      "role": "writer",
+      "source": "https://msmsmsm.fandom.com/wiki/Clearing_(HYD_album)"
+    },
+    {
+      "track": "So Clear",
+      "trackId": "98cca727-c9c9-4868-8e57-774d5dca6eb2",
+      "person": "Finn Keane",
+      "role": "writer",
+      "source": "https://msmsmsm.fandom.com/wiki/Clearing_(HYD_album)"
+    },
+    {
+      "track": "The Real You",
+      "trackId": "ab3a3c44-dcfa-44e3-953c-0f6003e91953",
+      "person": "Hyd",
+      "role": "writer",
+      "source": "https://msmsmsm.fandom.com/wiki/Clearing_(HYD_album)"
+    },
+    {
+      "track": "The Real You",
+      "trackId": "ab3a3c44-dcfa-44e3-953c-0f6003e91953",
+      "person": "SOPHIE",
+      "role": "writer",
+      "source": "https://msmsmsm.fandom.com/wiki/Clearing_(HYD_album)"
+    },
+    {
+      "track": "The Real You",
+      "trackId": "ab3a3c44-dcfa-44e3-953c-0f6003e91953",
+      "person": "A. G. Cook",
+      "role": "writer",
+      "source": "https://msmsmsm.fandom.com/wiki/Clearing_(HYD_album)"
+    },
+    {
+      "track": "Only Living for You",
+      "trackId": "f252a989-66f0-4552-881b-3d3e5c7eb8cc",
+      "person": "Hyd",
+      "role": "writer",
+      "source": "https://msmsmsm.fandom.com/wiki/Clearing_(HYD_album)"
+    },
+    {
+      "track": "Only Living for You",
+      "trackId": "f252a989-66f0-4552-881b-3d3e5c7eb8cc",
+      "person": "SOPHIE",
+      "role": "writer",
+      "source": "https://msmsmsm.fandom.com/wiki/Clearing_(HYD_album)"
+    },
+    {
+      "track": "Only Living for You",
+      "trackId": "f252a989-66f0-4552-881b-3d3e5c7eb8cc",
+      "person": "A. G. Cook",
+      "role": "writer",
+      "source": "https://msmsmsm.fandom.com/wiki/Clearing_(HYD_album)"
+    },
+    {
+      "track": "Beg for You (A.G. Cook remix)",
+      "trackId": "ed3be602-779d-4f00-968e-fdcb735ff1e2",
+      "person": "A. G. Cook",
+      "role": "remixer",
+      "source": "https://musicbrainz.org/recording/ed3be602-779d-4f00-968e-fdcb735ff1e2"
+    },
+    {
+      "track": "Forever (SOPHIE Remix)",
+      "trackId": "wiki:foreversophieremix",
+      "person": "SOPHIE",
+      "role": "remixer",
+      "source": "https://msmsmsm.fandom.com/wiki/Forever_(SOPHIE_Remix)"
+    },
+    {
+      "track": "C*M (SOPHIE Remix)",
+      "trackId": "wiki:cmsophieremix",
+      "person": "SOPHIE",
+      "role": "remixer",
+      "source": "https://msmsmsm.fandom.com/wiki/C*M_(SOPHIE_Remix)"
+    },
+    {
+      "track": "Click (No Boys remix)",
+      "trackId": "27bfe96e-8bf8-4574-a91d-dee7c749d5fe",
+      "person": "Slayyyter",
+      "role": "writer",
+      "source": "https://music.apple.com/ca/song/click-feat-kim-petras-and-slayyyter-no-boys-remix/1483235996"
+    }
+  ],
+  "groups": [
+    "100 gecs",
+    "All About She",
+    "Art of Noise",
+    "BC Unidos",
+    "Brabo Music Team",
+    "BTS",
+    "Electric",
+    "Galantis",
+    "Goldfingers",
+    "Jack & Coke",
+    "Life Sim",
+    "MachoPsycho",
+    "Major Lazer",
+    "Mattman & Robin",
+    "Motherland",
+    "Nasty Cherry",
+    "Neon Jungle",
+    "R. City",
+    "Rudimental",
+    "Spice Girls",
+    "Wallpaper",
+    "XYLØ"
+  ],
+  "groupsNote": "Groups that neither MusicBrainz nor Wikidata mark as groups (no type given).",
+  "members": {
+    "XO": [
+      "Summer Askew",
+      "Shali Bordoni",
+      "Zoe Miller",
+      "Emmy Statham",
+      "Reanna Sujeewon"
+    ],
+    "Mattman & Robin": [
+      "Mattias Larsson",
+      "Robin Fredriksson"
+    ],
+    "Electric": [
+      "Henrik Michelson",
+      "Edvard Førre Erfjord"
+    ],
+    "Goldfingers": [
+      "Linus Nordstrom",
+      "Frank Nobel"
+    ],
+    "Motherland": [
+      "SOPHIE",
+      "Marcella Dvsi",
+      "Sabine Gottfried",
+      "Matthew Lutz-Kinoy"
+    ]
+  },
+  "membersNote": "Group lineups missing from MusicBrainz. XO: the five vocalists MusicBrainz credits on XO's single “Real Friends” (Charli XCX Wiki: “British girl group XO”). Mattman & Robin: the Swedish production duo of Mattias Larsson and Robin Fredriksson (Charli XCX Wiki writes “Mattias Larsson of the duo”).",
+  "tracksNote": "Tracks missing from every automated source. Credits read off Spotify's credits panel for V8 by THE 8 & Vernon (SEVENTEEN unit) and confirmed by the page in \"source\" (performers; \"co-composed\" by Mechatok). Only the credit that links to the core map (Mechatok) plus the two main artists are added.",
+  "tracks": [
+    {
+      "id": "manual:singasong",
+      "outsideCore": true,
+      "title": "singasong",
+      "owner": "THE 8 & Vernon",
+      "year": "2026",
+      "source": "https://themusicuniverse.com/seventeens-new-unit-v8-drops-debut-track-listing/",
+      "album": "With other artists",
+      "why": "Mechatok: writer",
+      "credits": [
+        {
+          "person": "THE 8",
+          "role": "performer"
+        },
+        {
+          "person": "Vernon",
+          "role": "performer"
+        },
+        {
+          "person": "Mechatok",
+          "role": "writer"
+        }
+      ]
+    }
+  ],
+  "unreleasedOverrides": [
+    {
+      "id": "005fde34-62e7-404b-89d9-380dfd0d395d",
+      "mergeInto": "sophiewiki:kittykat",
+      "note": "MusicBrainz writes “Kitty Cat”, SOPHIE Wiki “Kitty Kat”: one song (both credit SOPHIE and Cissi Efraimsson), never officially released"
+    },
+    {
+      "id": "sophiewiki:kittykat",
+      "status": "leaked",
+      "note": "Leak status checked by the authors; the wiki page does not state it"
+    },
+    {
+      "id": "3c632635-e8f4-40a8-b5c3-aa1e2d852b50",
+      "status": "leaked",
+      "source": "https://msmsmsm.fandom.com/wiki/Body_Mop",
+      "note": "Kalifa — BODY MOP, no official releases in MusicBrainz"
+    },
+    {
+      "id": "443d5b42-d092-45fa-849c-4fe78e2721fa",
+      "status": "leaked",
+      "source": "https://msmsmsm.fandom.com/wiki/I'm_Trying",
+      "note": "Kesha — I'm Trying, unreleased track on SOPHIE Wiki"
+    },
+    {
+      "id": "527f181e-6ad2-43b3-b5f6-cac779e30fa1",
+      "status": "leaked",
+      "source": "https://msmsmsm.fandom.com/wiki/DIDDDDZZ_COMPUTER",
+      "note": "SOPHIE — DIDDDDZZ COMPUTER, unreleased track on SOPHIE Wiki"
+    },
+    {
+      "id": "wiki:boyfriend",
+      "status": "leaked",
+      "source": "https://msmsmsm.fandom.com/wiki/Boyfriend",
+      "note": "SOPHIE — Boyfriend, leaked track misclassified by wiki-released scraper"
+    },
+    {
+      "id": "0d10b24c-0816-407e-95c1-459e7274b1a4",
+      "mergeInto": "fandom:taxi",
+      "note": "Duplicate unreleased Taxi from musicbrainz-others"
+    },
+    {
+      "id": "ff687363-5815-426b-b95d-1c0d56c07db3",
+      "mergeInto": "fandom:goodgirls",
+      "note": "Duplicate unreleased Good Girls from musicbrainz-others"
+    },
+    {
+      "id": "1d795663-afa5-4a36-826c-dfb4418dc372",
+      "mergeInto": "fandom:lockitup",
+      "note": "Duplicate unreleased Lock It Up from musicbrainz-others"
+    },
+    {
+      "id": "2f2e38f8-4f8a-4d0d-bdfa-5a644c3f732f",
+      "mergeInto": "fandom:wannagetfuckedup",
+      "note": "Duplicate unreleased Wanna Get Fucked Up from musicbrainz-others"
+    },
+    {
+      "id": "sophiewiki:uvlove",
+      "status": "leaked",
+      "note": "Leaked: checked by hand, 2026-12-21",
+      "otherTitles": [
+        "UV Love"
+      ],
+      "title": "Ultraviolet Love"
+    },
+    {
+      "id": "sophiewiki:mylittlechemical",
+      "status": "leaked",
+      "note": "Leaked: checked by hand, 2026-12-21",
+      "otherTitles": [
+        "Baby Bubbles"
+      ]
+    },
+    {
+      "id": "sophiewiki:intherain",
+      "status": "leaked",
+      "note": "Leaked: checked by hand, 2026-12-21"
+    },
+    {
+      "id": "sophiewiki:getstupid",
+      "status": "leaked",
+      "note": "Leaked: checked by hand, 2026-12-21"
+    },
+    {
+      "id": "sophiewiki:somebodylikeyou",
+      "status": "leaked",
+      "note": "Leaked: checked by hand, 2026-12-21"
+    },
+    {
+      "id": "sophiewiki:artfair",
+      "status": "leaked",
+      "note": "Leaked: checked by hand, 2026-12-21"
+    },
+    {
+      "id": "sophiewiki:iffy",
+      "status": "leaked",
+      "note": "Leaked: checked by hand, 2026-12-21"
+    },
+    {
+      "id": "sophiewiki:sweetnsour",
+      "status": "leaked",
+      "note": "Leaked: checked by hand, 2026-12-21"
+    },
+    {
+      "id": "sophiewiki:newyorksburningdown",
+      "status": "leaked",
+      "note": "Leaked: checked by hand, 2026-12-21"
+    },
+    {
+      "id": "sophiewiki:goodthinggoingon",
+      "status": "leaked",
+      "note": "Leaked: checked by hand, 2026-12-21"
+    },
+    {
+      "id": "sophiewiki:nothingy",
+      "status": "leaked",
+      "note": "Leaked: checked by hand, 2026-12-21"
+    },
+    {
+      "id": "wiki:danceteria",
+      "mergeInto": "6ff45ce4-9bf8-41ae-9a93-7a053bec8502",
+      "note": "Same wiki page: it describes Danceteria Afterhours, the version with Charli xcx"
+    },
+    {
+      "id": "wiki:setmefree",
+      "mergeInto": "d9427816-e591-4d5a-a45e-03bdd095881d",
+      "note": "Same song as Set Me Free (Feel My Pain) on True Romance; the wiki page was renamed"
+    },
+    {
+      "id": "wiki:hybrid",
+      "status": "leaked",
+      "note": "SOPHIE Wiki: one of two unreleased collaborations with A. G. Cook and DJ Paypal. Leaked: checked by hand, 2026-12-21"
+    },
+    {
+      "id": "wiki:allaboard",
+      "status": "leaked",
+      "note": "SOPHIE Wiki: an unreleased song (recorded 2018-2019). Leaked: checked by hand, 2026-12-21"
+    },
+    {
+      "id": "sophiewiki:potion",
+      "status": "leaked",
+      "note": "Leaked: checked by hand, 2026-12-21"
+    },
+    {
+      "id": "sophiewiki:fieldsofanimation",
+      "status": "leaked",
+      "note": "Leaked: checked by hand, 2026-12-21"
+    },
+    {
+      "id": "fandom:girlslikeus",
+      "mergeInto": "772ca384-d2a4-4b94-85ae-70480b4ed07d",
+      "demo": true,
+      "note": "Demo by Charli xcx (2011) of the TWICE song: https://charlixcx.fandom.com/wiki/Girls_Like_Us"
+    },
+    {
+      "id": "ac7a7f51-881e-4616-9a2c-52b6097635ee",
+      "mergeInto": "772ca384-d2a4-4b94-85ae-70480b4ed07d",
+      "demo": true,
+      "note": "Demo by Fifth Harmony (2013) of the TWICE song: https://charlixcx.fandom.com/wiki/Girls_Like_Us"
+    },
+    {
+      "id": "fandom:hurtslikehell",
+      "mergeInto": "cb5761b7-0493-446d-8d50-f019780dfc5a",
+      "demo": true,
+      "note": "Demo by Charli xcx of the Madison Beer song: https://charlixcx.fandom.com/wiki/Hurts_Like_Hell"
+    },
+    {
+      "id": "wiki:hotgirl",
+      "mergeInto": "4e2286db-1e71-4951-8425-4c365e65cabb",
+      "note": "Same song: https://charlixcx.fandom.com/wiki/Hot_Girl"
+    },
+    {
+      "id": "wiki:ringtone",
+      "mergeInto": "7e1364f0-cf79-4ced-a070-fbb8522fc589",
+      "note": "The wiki page describes the remix with Charli xcx: https://charlixcx.fandom.com/wiki/Ringtone"
+    },
+    {
+      "id": "wiki:coldnites",
+      "mergeInto": "67c18803-be8b-4b51-9c24-e457e5a6c466",
+      "note": "The wiki page describes this remix: https://charlixcx.fandom.com/wiki/Cold_Nites"
+    },
+    {
+      "id": "wiki:100bad",
+      "mergeInto": "4582ae86-3535-4345-b970-8374e92b7693",
+      "note": "The wiki page describes the remix with Charli xcx: https://charlixcx.fandom.com/wiki/100_Bad"
+    },
+    {
+      "id": "fandom:illneverknow",
+      "mergeInto": "f1c62a3b-90cd-4a6d-838b-7c27feeab8fe",
+      "note": "Same song, published 20 Feb 2012: https://charlixcx.fandom.com/wiki/I'll_Never_Know"
+    }
+  ],
+  "sameSong": [
+    {
+      "id": "769d6634-499d-46b9-9842-c5a0cd60ae0c",
+      "versionOf": "sophiewiki:sweetnsour",
+      "note": "24HRS (ITZY) is the released version of the demo Sweet N Sour: https://msmsmsm.fandom.com/wiki/Sweet_N_Sour"
+    }
+  ],
+  "dates": [
+    {
+      "id": "wiki:belair",
+      "date": "2026-08-14",
+      "source": "https://charlixcx.fandom.com/wiki/Bel_Air"
+    },
+    {
+      "id": "manual:singasong",
+      "date": "2026-06-29",
+      "source": "https://kpopofficial.com/album/vernon-the8-v8/"
+    },
+    {
+      "id": "f1c62a3b-90cd-4a6d-838b-7c27feeab8fe",
+      "date": "2012-02-20",
+      "source": "https://charlixcx.fandom.com/wiki/I'll_Never_Know"
+    }
+  ],
+  "exclude": [
+    {
+      "id": "cfe91773-21b2-4b21-a744-742d8214e1a6",
+      "title": "Don’t Delete the Kisses (Charli XCX X Post Precious remix)",
+      "note": "Remix for another artist where the only link to the map is the remixer role; removed by hand, 2026-12-21"
+    },
+    {
+      "id": "370667f4-bc03-4ec4-81d8-c8bc0ca98fb1",
+      "title": "Fāār-I-Kāāl (Charlie XCX remix)",
+      "note": "Remix for another artist where the only link to the map is the remixer role; removed by hand, 2026-12-21"
+    },
+    {
+      "id": "6e9bab5b-c9f1-4832-8489-cd27ca5254c5",
+      "title": "Faar‐i‐kaal (Charli XCX vs Twin Idol remix)",
+      "note": "Remix for another artist where the only link to the map is the remixer role; removed by hand, 2026-12-21"
+    },
+    {
+      "id": "d7d4a00b-9710-4e61-a182-d5224ca40d02",
+      "title": "Modern Jesus (Charli XCX remix)",
+      "note": "Remix for another artist where the only link to the map is the remixer role; removed by hand, 2026-12-21"
+    },
+    {
+      "id": "1f98cd78-d7d6-4d36-b50f-3beb90a81bce",
+      "title": "clown shit (up the wall) (SOPHIE remix)",
+      "note": "Remix for another artist where the only link to the map is the remixer role; removed by hand, 2026-12-21"
+    },
+    {
+      "id": "9126f41f-a9c1-479d-a4a1-c11ea41e4809",
+      "title": "Nuclear Seasons (Balam Acab remix)",
+      "note": "Remix by someone outside the map; removed by hand, 2026-12-21"
+    },
+    {
+      "id": "3738066e-617f-47cb-8874-02664b8cab26",
+      "title": "Nuclear Seasons (Hackman remix)",
+      "note": "Remix by someone outside the map; removed by hand, 2026-12-21"
+    },
+    {
+      "id": "5741a6f7-1882-43cb-a0e9-6e5141b2c508",
+      "title": "Nuclear Seasons (Night Plane remix)",
+      "note": "Remix by someone outside the map; removed by hand, 2026-12-21"
+    },
+    {
+      "id": "c254a86a-3451-48a6-8a56-d1834709164a",
+      "title": "Stay Away (Salem’s Angel remix)",
+      "note": "Remix by someone outside the map; removed by hand, 2026-12-21"
+    },
+    {
+      "id": "2277d417-53ce-4047-87f9-84eb92454466",
+      "title": "Stay Away (T. Williams remix)",
+      "note": "Remix by someone outside the map; removed by hand, 2026-12-21"
+    },
+    {
+      "id": "fff5ad1e-78f8-4b24-8149-81545f3eb13d",
+      "title": "You (Ha Ha Ha) (Burns’ Violet Cloud version)",
+      "note": "Remix by someone outside the map; removed by hand, 2026-12-21"
+    },
+    {
+      "id": "89f47d76-7cd5-41ee-983a-79314e96df4e",
+      "title": "You (Ha Ha Ha) (Goldroom remix)",
+      "note": "Remix by someone outside the map; removed by hand, 2026-12-21"
+    },
+    {
+      "id": "954215ff-6886-4a7c-91ae-2099c908aeb7",
+      "title": "You (Ha Ha Ha) (Lindstrøm remix)",
+      "note": "Remix by someone outside the map; removed by hand, 2026-12-21"
+    },
+    {
+      "id": "55349276-8095-4c86-83a8-da77a95471c6",
+      "title": "You (Ha Ha Ha) (MS MR remix)",
+      "note": "Remix by someone outside the map; removed by hand, 2026-12-21"
+    },
+    {
+      "id": "7a2055e3-67f5-49f7-ac6b-bdcbd078209f",
+      "title": "You (Ha Ha Ha) (Melé remix)",
+      "note": "Remix by someone outside the map; removed by hand, 2026-12-21"
+    },
+    {
+      "id": "ddc033c6-bfdc-4cd5-9a4d-1c2d16d5e24e",
+      "title": "You're the One (Odd Future’s The Internet remix)",
+      "note": "Remix by someone outside the map; removed by hand, 2026-12-21"
+    },
+    {
+      "id": "33079775-211e-4ac1-bc80-a7a1f814ae44",
+      "title": "You’re the One (Climbers remix)",
+      "note": "Remix by someone outside the map; removed by hand, 2026-12-21"
+    },
+    {
+      "id": "709277d6-4df0-4772-aed2-db72af2a9860",
+      "title": "You’re the One (Deadboy remix)",
+      "note": "Remix by someone outside the map; removed by hand, 2026-12-21"
+    },
+    {
+      "id": "b9c4e70b-c355-4d6a-b312-92ca4155aecc",
+      "title": "You’re the One (Loadstar remix)",
+      "note": "Remix by someone outside the map; removed by hand, 2026-12-21"
+    },
+    {
+      "id": "be61beef-526c-47bb-ab55-f70490035af3",
+      "title": "You’re the One (St. Lucia remix)",
+      "note": "Remix by someone outside the map; removed by hand, 2026-12-21"
+    },
+    {
+      "id": "25400caa-646b-47f2-8565-8cc4e3677988",
+      "title": "You're the One (Odd Future's the Internet Remix)",
+      "note": "Remix by someone outside the map; removed by hand, 2026-12-21"
+    },
+    {
+      "id": "7b841298-8d5b-45ee-9e76-573d3cab2c5e",
+      "title": "1999 (Alphalove remix)",
+      "note": "Remix by someone outside the map; removed by hand, 2026-12-21"
+    },
+    {
+      "id": "9e2f85e5-897a-4845-b0be-02c81fee1ce4",
+      "title": "Blame It on Your Love (Kat Krazy remix)",
+      "note": "Remix by someone outside the map; removed by hand, 2026-12-21"
+    },
+    {
+      "id": "7fa05364-7eb2-414b-a82e-cf265176a110",
+      "title": "Gone (Clarence Clarity remix)",
+      "note": "Remix by someone outside the map; removed by hand, 2026-12-21"
+    },
+    {
+      "id": "e7ae64bb-aa4e-412b-b364-ec6d3c06e2d7",
+      "title": "Stay Away (T.Williams dub)",
+      "note": "Remix by someone outside the map; removed by hand, 2026-12-21"
+    },
+    {
+      "id": "52455487-cec4-4940-ad8c-f1ec62d8cdb5",
+      "title": "Spicy (Herve Pagez VIP)",
+      "note": "Remix by someone outside the map; removed by hand, 2026-12-21"
+    }
+  ],
+  "dropCredits": [
+    {
+      "track": "Girls (Rita Ora)",
+      "trackId": "9024363e-2ca3-4a2d-85b9-bda6020b5bea",
+      "person": "Andrew Wyatt",
+      "role": "producer",
+      "note": "Charli XCX Wiki confuses Andrew Wyatt with Andrew Watt: MusicBrainz and Discogs both name Watt"
+    },
+    {
+      "track": "Basketball",
+      "trackId": "d39193ff-f61a-4f35-81c7-3e200de1fe40",
+      "person": "Chris Cummings",
+      "role": "writer",
+      "is": "Christopher Cummings",
+      "note": "MusicBrainz links the Canadian country singer Chris Cummings by mistake. The song began as a demo by SOPHIE and BC Kingdom (Christopher Cummings, known as Zou Deon, and Eric Scoggins); the published credits name one Cummings, not two."
+    },
+    {
+      "track": "Click",
+      "trackId": "2ed099f2-239e-48ae-823e-4cbf6ae35dfe",
+      "person": "R. City",
+      "role": "writer",
+      "is": "Theron Thomas",
+      "note": "The wiki writes [[R. City|Theron Thomas]]: the writer is Theron Thomas, R. City is the duo he belongs to."
+    },
+    {
+      "track": "Click (No Boys remix)",
+      "trackId": "27bfe96e-8bf8-4574-a91d-dee7c749d5fe",
+      "person": "Tommy Cash",
+      "role": "writer",
+      "note": "MusicBrainz takes the writers of the original song. Slayyyter replaced him on the remix; Apple Music and Deezer do not credit him."
+    }
+  ]
+}

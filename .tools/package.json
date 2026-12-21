@@ -1,0 +1,1 @@
+{"private":true,"dependencies":{"@rdfjs/dataset":"^2.0.3","oxigraph":"^0.5.14","shacl-engine":"^1.1.6"}}

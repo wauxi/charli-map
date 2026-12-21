@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SPARQL — Charli XCX collaboration map</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="The project's competency questions, answered with SPARQL queries in the browser.">
+<link rel="canonical" href="https://wauxi.github.io/charli-map/sparql">
+<meta property="og:title" content="SPARQL">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wauxi.github.io/charli-map/sparql">
+<meta property="og:site_name" content="Charli XCX collaboration map">
+<meta property="og:description" content="The project's competency questions, answered with SPARQL queries in the browser.">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": {
+    "@vocab": "https://schema.org/",
+    "mc": "https://wauxi.github.io/charli-map/vocab#",
+    "prov": "http://www.w3.org/ns/prov#",
+    "sameAs": {
+      "@type": "@id"
+    },
+    "url": {
+      "@type": "@id"
+    },
+    "citation": {
+      "@type": "@id"
+    },
+    "datePublished": {
+      "@type": "http://www.w3.org/2001/XMLSchema#gYear"
+    },
+    "dateCreated": {
+      "@type": "http://www.w3.org/2001/XMLSchema#gYear"
+    }
+  },
+  "@id": "https://wauxi.github.io/charli-map/sparql",
+  "@type": "WebPage",
+  "name": "SPARQL",
+  "description": "The competency questions answered with SPARQL over the site's own data.",
+  "url": "https://wauxi.github.io/charli-map/sparql",
+  "isPartOf": {
+    "@id": "https://wauxi.github.io/charli-map/"
+  },
+  "about": {
+    "@id": "https://wauxi.github.io/charli-map/data.jsonld"
+  }
+}
+</script>
+</head>
+<body>
+<nav><a href="index.html">Home</a><a href="graph.html">Graph</a><a href="people.html">People</a><a href="tracks.html">Tracks</a><a href="sparql.html" class="on">SPARQL</a><a href="vocab.html">Vocabulary</a><a href="data.html">Data & quality</a></nav>
+<main>
+<h1>SPARQL</h1>
+<p>The project's questions, asked of the site's own data in SPARQL. Everything runs in your browser:</p>
+<ol class="meta">
+<li><a href="data.jsonld">data.jsonld</a> — all JSON-LD markup of all pages (collected by a crawler that follows the links, like a search engine);</li>
+<li><a href="vocab.ttl">vocab.ttl</a> — our vocabulary (<a href="vocab.html">readable version</a>);</li>
+<li><a href="queries/inference.ru">inference rules</a> — subclasses, subproperties, symmetry (what a reasoner would add);</li>
+<li>the <a href="https://github.com/oxigraph/oxigraph">Oxigraph</a> engine runs the query.</li>
+</ol>
+<p class="meta"><span id="status">Engine and data (~4.4 MB) load on demand when you run a query.</span> <button id="load" class="btn">Load data &amp; engine</button></p>
+<p id="prog" class="bar" hidden><i id="progFill" style="width:0%"></i></p>
+<div class="qbtns"><button data-i="0">CQ1. Who worked on track X (including its remixes), and in what role?</button><button data-i="1">CQ2. Through whom is person X connected to Charli?</button><button data-i="2">CQ3. Who worked with both Charli and SOPHIE?</button><button data-i="3">CQ4. Who worked with Charli the most? (number of common tracks, released + unreleased)</button><button data-i="4">CQ5. Who is visible only through unreleased tracks?</button><button data-i="5">Inference demo: facts that exist ONLY thanks to the vocabulary and inference.ru.</button></div>
+<textarea id="q" spellcheck="false" aria-label="SPARQL query"></textarea>
+<p><button id="run">Run ▶</button> <span id="time" class="meta"></span> <a class="meta" id="file" href=""></a></p>
+<div id="out"></div>
+<script type="module">
+const QUERIES = [{"file":"cq1-track-credits.rq","title":"CQ1. Who worked on track X (including its remixes), and in what role?","text":"# CQ1. Who worked on track X (including its remixes), and in what role?\n# The track is found by its title, together with every track based on it (schema:isBasedOn = remix).\n# The role is the class of the Credit node (ProducerCredit, WriterCredit…); the source is prov:wasDerivedFrom.\n# Change \"von dutch\" to any other title (lower case).\n# Needs the vocabulary loaded: the role is found through rdfs:subClassOf mc:Credit.\nPREFIX schema: \u003chttps://schema.org/>\nPREFIX mc:     \u003chttps://wauxi.github.io/charli-map/vocab#>\nPREFIX prov:   \u003chttp://www.w3.org/ns/prov#>\nPREFIX rdfs:   \u003chttp://www.w3.org/2000/01/rdf-schema#>\nPREFIX owl:    \u003chttp://www.w3.org/2002/07/owl#>\n\nSELECT ?t ?track ?person ?role (GROUP_CONCAT(DISTINCT STR(?src); separator=\" \") AS ?sources)\nWHERE {\n  ?orig a schema:MusicRecording ;        # not the #composition node, which has the same name\n        schema:name ?n . FILTER(LCASE(?n) = \"von dutch\")\n  ?t schema:isBasedOn? ?orig .            # the track itself (0 steps) or a remix of it (1 step)\n  ?t schema:name ?track ;\n     mc:hasCredit ?c .\n  ?c a ?roleClass ;\n     mc:creditedAgent/schema:name ?person .\n  ?roleClass rdfs:subClassOf mc:Credit .\n  BIND(STRAFTER(STR(?roleClass), \"#\") AS ?role)\n  OPTIONAL { ?c prov:wasDerivedFrom ?src }\n}\nGROUP BY ?t ?track ?person ?role       # by IRI: a remix often has the same title as the original\nORDER BY ?t ?role ?person\n"},{"file":"cq2-path-to-charli.rq","title":"CQ2. Through whom is person X connected to Charli?","text":"# CQ2. Through whom is person X connected to Charli?\n# mc:collaboratedWith means \"credited on a common track\". In our data everybody who is connected\n# to Charli at all is at most two steps away, so two branches are enough:\n# directly (1 step) or through ?via (2 steps). Change person:hyd to any other person (the slug of their page).\n# People are named by their IRI, not by a name string: names are not unique and can change.\n# The IRIs are bound inside each UNION branch: otherwise the engine first enumerates all pairs.\nPREFIX schema: \u003chttps://schema.org/>\nPREFIX person: \u003chttps://wauxi.github.io/charli-map/person/>\nPREFIX mc:     \u003chttps://wauxi.github.io/charli-map/vocab#>\nPREFIX prov:   \u003chttp://www.w3.org/ns/prov#>\nPREFIX rdfs:   \u003chttp://www.w3.org/2000/01/rdf-schema#>\nPREFIX owl:    \u003chttp://www.w3.org/2002/07/owl#>\n\nSELECT ?hops ?via ?viaTracksWithCharli\nWHERE {\n  {\n    BIND(person:hyd AS ?x)\n    BIND(person:charli-xcx AS ?charli)\n    ?x mc:collaboratedWith ?charli .\n    BIND(1 AS ?hops)\n  } UNION {\n    BIND(person:hyd AS ?x)\n    BIND(person:charli-xcx AS ?charli)\n    ?x mc:collaboratedWith ?m .\n    ?m mc:collaboratedWith ?charli ;\n       schema:name ?via .\n    FILTER NOT EXISTS { ?x mc:collaboratedWith ?charli }\n    # how strong the intermediary's link to Charli is: number of common tracks\n    { SELECT ?m (COUNT(DISTINCT ?t) AS ?viaTracksWithCharli) WHERE {\n        BIND(person:charli-xcx AS ?c)\n        ?t mc:hasCredit/mc:creditedAgent ?c , ?m .\n      } GROUP BY ?m }\n    BIND(2 AS ?hops)\n  }\n}\nORDER BY ?hops DESC(?viaTracksWithCharli)\n"},{"file":"cq3-charli-and-sophie.rq","title":"CQ3. Who worked with both Charli and SOPHIE?","text":"# CQ3. Who worked with both Charli and SOPHIE?\nPREFIX schema: \u003chttps://schema.org/>\nPREFIX person: \u003chttps://wauxi.github.io/charli-map/person/>\nPREFIX mc:     \u003chttps://wauxi.github.io/charli-map/vocab#>\nPREFIX prov:   \u003chttp://www.w3.org/ns/prov#>\nPREFIX rdfs:   \u003chttp://www.w3.org/2000/01/rdf-schema#>\nPREFIX owl:    \u003chttp://www.w3.org/2002/07/owl#>\n\nSELECT ?name ?type\nWHERE {\n  BIND(person:charli-xcx AS ?charli)\n  BIND(person:sophie AS ?sophie)\n  ?p mc:collaboratedWith ?charli , ?sophie ;\n     schema:name ?name ;\n     a ?type .\n  FILTER(?p != ?charli && ?p != ?sophie)\n  FILTER(?type IN (schema:Person, schema:MusicGroup))\n}\nORDER BY ?name\n"},{"file":"cq4-most-with-charli.rq","title":"CQ4. Who worked with Charli the most? (number of common tracks, released + unreleased)","text":"# CQ4. Who worked with Charli the most? (number of common tracks, released + unreleased)\nPREFIX schema: \u003chttps://schema.org/>\nPREFIX person: \u003chttps://wauxi.github.io/charli-map/person/>\nPREFIX mc:     \u003chttps://wauxi.github.io/charli-map/vocab#>\nPREFIX prov:   \u003chttp://www.w3.org/ns/prov#>\nPREFIX rdfs:   \u003chttp://www.w3.org/2000/01/rdf-schema#>\nPREFIX owl:    \u003chttp://www.w3.org/2002/07/owl#>\n\nSELECT ?p ?name (COUNT(DISTINCT ?t) AS ?tracks)\nWHERE {\n  BIND(person:charli-xcx AS ?charli)\n  ?t mc:hasCredit/mc:creditedAgent ?charli ;\n     mc:hasCredit/mc:creditedAgent ?p .\n  ?p schema:name ?name .\n  FILTER(?p != ?charli)\n}\nGROUP BY ?p ?name   # by IRI: two people with the same name stay apart\nORDER BY DESC(?tracks) ?name   # ?name: a stable order for ties before LIMIT\nLIMIT 20\n"},{"file":"cq5-only-unreleased.rq","title":"CQ5. Who is visible only through unreleased tracks?","text":"# CQ5. Who is visible only through unreleased tracks?\n# The person is credited on an unreleased recording and on NO released one.\nPREFIX schema: \u003chttps://schema.org/>\nPREFIX mc:     \u003chttps://wauxi.github.io/charli-map/vocab#>\nPREFIX prov:   \u003chttp://www.w3.org/ns/prov#>\nPREFIX rdfs:   \u003chttp://www.w3.org/2000/01/rdf-schema#>\nPREFIX owl:    \u003chttp://www.w3.org/2002/07/owl#>\n\nSELECT ?p ?name (COUNT(DISTINCT ?t) AS ?unreleasedTracks)\nWHERE {\n  ?t a mc:UnreleasedRecording ;\n     mc:hasCredit/mc:creditedAgent ?p .\n  ?p schema:name ?name .\n  # MINUS takes away everybody who is credited on a released recording.\n  # FILTER NOT EXISTS gives the same answer, but is checked again for every person: up to 100 times slower.\n  MINUS {\n    ?r mc:hasCredit/mc:creditedAgent ?p .\n    FILTER NOT EXISTS { ?r a mc:UnreleasedRecording }\n  }\n}\nGROUP BY ?p ?name\nORDER BY DESC(?unreleasedTracks) ?name\n"},{"file":"demo-inference.rq","title":"Inference demo: facts that exist ONLY thanks to the vocabulary and inference.ru.","text":"# Inference demo: facts that exist ONLY thanks to the vocabulary and inference.ru.\n# None of these is written in the pages (the same query before inference returns 0 for every row):\n# the pages state ProducerCredit, mc:creditedAgent, mc:remixer… and the rules derive the rest.\nPREFIX schema: \u003chttps://schema.org/>\nPREFIX mc:     \u003chttps://wauxi.github.io/charli-map/vocab#>\nPREFIX prov:   \u003chttp://www.w3.org/ns/prov#>\nPREFIX rdfs:   \u003chttp://www.w3.org/2000/01/rdf-schema#>\nPREFIX owl:    \u003chttp://www.w3.org/2002/07/owl#>\n\nSELECT ?what (COUNT(*) AS ?count)\nWHERE {\n  { ?s a mc:Credit . BIND(\"mc:Credit (from ProducerCredit, WriterCredit … ⊑ mc:Credit)\" AS ?what) }\n  UNION { ?s a prov:Attribution . BIND(\"prov:Attribution (mc:Credit ⊑ prov:Attribution)\" AS ?what) }\n  UNION { ?s prov:agent ?o . BIND(\"prov:agent (mc:creditedAgent ⊑ prov:agent)\" AS ?what) }\n  UNION { ?s schema:contributor ?o . BIND(\"schema:contributor (mc:remixer, mc:featuredArtist ⊑ schema:contributor)\" AS ?what) }\n  UNION { ?s prov:qualifiedAttribution ?o . BIND(\"prov:qualifiedAttribution (mc:hasCredit ⊑ prov:qualifiedAttribution)\" AS ?what) }\n}\nGROUP BY ?what\nORDER BY DESC(?count)\n"}];
+const INFERENCE = "# Inference with SPARQL UPDATE rules — the part of RDFS (subclasses, subproperties) and OWL\n# (symmetric properties) that our queries need. Domain, range, functional and disjoint axioms are\n# not applied here; they are checked with the reasoner in Protégé.\n# Run once, after loading the data and the vocabulary.\nPREFIX schema: \u003chttps://schema.org/>\nPREFIX mc:     \u003chttps://wauxi.github.io/charli-map/vocab#>\nPREFIX prov:   \u003chttp://www.w3.org/ns/prov#>\nPREFIX rdfs:   \u003chttp://www.w3.org/2000/01/rdf-schema#>\nPREFIX owl:    \u003chttp://www.w3.org/2002/07/owl#>\n\n# 1. Subclasses: if x is a ProducerCredit and ProducerCredit ⊑ Credit ⊑ prov:Attribution,\n#    then x is a Credit and a prov:Attribution. The path subClassOf+ follows chains of any length.\nINSERT { ?x a ?super } WHERE { ?x a ?c . ?c rdfs:subClassOf+ ?super . FILTER(isIRI(?super)) } ;\n\n# 2. Subproperties: mc:featuredArtist ⊑ schema:contributor, mc:hasCredit ⊑ prov:qualifiedAttribution …\nINSERT { ?s ?super ?o } WHERE { ?p rdfs:subPropertyOf+ ?super . ?s ?p ?o } ;\n\n# 3. Symmetric property: A collaboratedWith B ⇒ B collaboratedWith A\nINSERT { ?b ?p ?a } WHERE { ?p a owl:SymmetricProperty . ?a ?p ?b }\n";
+const SITE = "https://wauxi.github.io/charli-map/";
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+let store = null;
+let loadingPromise = null;
+
+function choose(i) {
+  $("q").value = QUERIES[i].text;
+  $("file").textContent = "queries/" + QUERIES[i].file; $("file").href = "queries/" + QUERIES[i].file;
+  for (const b of document.querySelectorAll(".qbtns button")) b.classList.toggle("on", +b.dataset.i === i);
+  history.replaceState(null, "", "#" + QUERIES[i].file);
+}
+const fromHash = () => Math.max(0, QUERIES.findIndex((q) => q.file === decodeURIComponent(location.hash.slice(1))));
+choose(fromHash());
+document.querySelector(".qbtns").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { choose(+b.dataset.i); run(); } });
+
+const nextPaint = () => new Promise((r) => setTimeout(r, 0));
+function setProgress(pct, text) {
+  $("prog").hidden = false;
+  $("progFill").style.width = Math.max(0, Math.min(100, pct)) + "%";
+  $("status").textContent = text;
+}
+async function fetchTextWithProgress(url, startPct, endPct) {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`Failed to fetch ${url}: HTTP ${res.status}`);
+  const total = Number(res.headers.get("Content-Length")) || 0;
+  if (!res.body) return res.text();
+  const reader = res.body.getReader();
+  const chunks = [];
+  let loaded = 0;
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    chunks.push(value);
+    loaded += value.byteLength;
+    const mb = (loaded / 1048576).toFixed(1);
+    if (total > 0) {
+      const ratio = Math.min(1, loaded / total);
+      const totalMb = (total / 1048576).toFixed(1);
+      setProgress(startPct + (endPct - startPct) * ratio, `Downloading ${url} (${mb} / ${totalMb} MB)…`);
+    } else {
+      setProgress((startPct + endPct) / 2, `Downloading ${url} (${mb} MB)…`);
+    }
+  }
+  const buf = new Uint8Array(loaded);
+  let offset = 0;
+  for (const chunk of chunks) { buf.set(chunk, offset); offset += chunk.byteLength; }
+  return new TextDecoder().decode(buf);
+}
+
+async function ensureLoaded() {
+  if (store) return store;
+  if (loadingPromise) return loadingPromise;
+  if (location.protocol === "file:") {
+    $("status").innerHTML = "This page needs a web server: run <code>npm run serve</code> and open http://localhost:8765/sparql.html";
+    throw new Error("file://");
+  }
+  loadingPromise = (async () => {
+    try {
+      setProgress(5, "Loading Oxigraph WASM engine…");
+      const oxigraph = await import("https://cdn.jsdelivr.net/npm/oxigraph@0.5.14/web.js");
+      await oxigraph.default();
+      setProgress(12, "Downloading data.jsonld and vocab.ttl…");
+      const [data, vocab] = await Promise.all([
+        fetchTextWithProgress("data.jsonld", 12, 75),
+        fetch("vocab.ttl").then((r) => {
+          if (!r.ok) throw new Error(`Failed to fetch vocab.ttl: HTTP ${r.status}`);
+          return r.text();
+        }),
+      ]);
+      setProgress(80, "Parsing JSON-LD and vocabulary…");
+      await nextPaint();
+      const s = new oxigraph.Store();
+      s.load(data, { format: "application/ld+json" });
+      const fromPages = s.size;
+      s.load(vocab, { format: "text/turtle" });
+      const withVocab = s.size;
+      setProgress(92, "Applying inference rules…");
+      await nextPaint();
+      s.update(INFERENCE);
+      store = s;
+      $("prog").hidden = true;
+      $("load").hidden = true;
+      $("status").textContent = `Triples: ${fromPages} from the pages + ${withVocab - fromPages} from the vocabulary + ${store.size - withVocab} inferred = ${store.size}.`;
+      return store;
+    } catch (err) {
+      loadingPromise = null;
+      $("prog").hidden = true;
+      $("status").textContent = `Load failed: ${err.message || err}`;
+      throw err;
+    }
+  })();
+  return loadingPromise;
+}
+
+// Render links to our own site as relative paths so they also work locally
+const show = (term) => {
+  if (term.termType !== "NamedNode")
+    return esc(term.value).replace(/https?:\/\/\S+/g, (u) => `<a href="${u}">${u.replace(/^https?:\/\/(www\.)?/, "").slice(0, 40)}…</a>`);
+  const v = term.value;
+  const local = v.startsWith(SITE);
+  const href = local ? v.slice(SITE.length).replace(/^([^#]*)/, (p) => (p || "index") + ".html") : v;
+  const label = local ? v.slice(SITE.length) : v.replace(/^https?:\/\/(www\.)?/, "");
+  return `<a href="${esc(href)}">${esc(label)}</a>`;
+};
+async function run() {
+  try {
+    const s = await ensureLoaded();
+    const t0 = performance.now();
+    const rows = s.query($("q").value);
+    const ms = Math.round(performance.now() - t0);
+    if (!Array.isArray(rows)) { $("out").textContent = String(rows); return; }
+    if (!rows.length) { $("time").textContent = `0 rows · ${ms} ms`; $("out").textContent = "Nothing matches. If you changed a name in the query, check its spelling: small letters for a title in CQ1, the exact name for a person."; return; }
+    const cols = [...new Set(rows.flatMap((r) => [...r.keys()]))];
+    $("time").textContent = `${rows.length} rows · ${ms} ms`;
+    $("out").innerHTML = `<table><tr>${cols.map((c) => `<th>?${esc(c)}</th>`).join("")}</tr>${
+      rows.map((r) => `<tr>${cols.map((c) => `<td>${r.get(c) ? show(r.get(c)) : ""}</td>`).join("")}</tr>`).join("")}</table>`;
+  } catch (e) { $("time").textContent = ""; $("out").innerHTML = `<pre class="err">${esc(e.message || e)}</pre>`; }
+}
+$("load").addEventListener("click", run);
+$("run").addEventListener("click", run);
+$("q").addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) run(); });
+</script>
+</main>
+<footer>Data: MusicBrainz (CC0), Discogs, Wikidata (CC0), Charli XCX Wiki and SOPHIE Wiki (CC BY-SA 3.0).
+Student project for <i>Data Semantics for Arts</i>, University of Genoa.</footer>
+</body>
+</html>

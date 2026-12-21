@@ -1,0 +1,36 @@
+# CQ2. Through whom is person X connected to Charli?
+# mc:collaboratedWith means "credited on a common track". In our data everybody who is connected
+# to Charli at all is at most two steps away, so two branches are enough:
+# directly (1 step) or through ?via (2 steps). Change person:hyd to any other person (the slug of their page).
+# People are named by their IRI, not by a name string: names are not unique and can change.
+# The IRIs are bound inside each UNION branch: otherwise the engine first enumerates all pairs.
+PREFIX schema: <https://schema.org/>
+PREFIX person: <https://wauxi.github.io/charli-map/person/>
+PREFIX mc:     <https://wauxi.github.io/charli-map/vocab#>
+PREFIX prov:   <http://www.w3.org/ns/prov#>
+PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:    <http://www.w3.org/2002/07/owl#>
+
+SELECT ?hops ?via ?viaTracksWithCharli
+WHERE {
+  {
+    BIND(person:hyd AS ?x)
+    BIND(person:charli-xcx AS ?charli)
+    ?x mc:collaboratedWith ?charli .
+    BIND(1 AS ?hops)
+  } UNION {
+    BIND(person:hyd AS ?x)
+    BIND(person:charli-xcx AS ?charli)
+    ?x mc:collaboratedWith ?m .
+    ?m mc:collaboratedWith ?charli ;
+       schema:name ?via .
+    FILTER NOT EXISTS { ?x mc:collaboratedWith ?charli }
+    # how strong the intermediary's link to Charli is: number of common tracks
+    { SELECT ?m (COUNT(DISTINCT ?t) AS ?viaTracksWithCharli) WHERE {
+        BIND(person:charli-xcx AS ?c)
+        ?t mc:hasCredit/mc:creditedAgent ?c , ?m .
+      } GROUP BY ?m }
+    BIND(2 AS ?hops)
+  }
+}
+ORDER BY ?hops DESC(?viaTracksWithCharli)

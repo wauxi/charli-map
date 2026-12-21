@@ -1,0 +1,10 @@
+.DS_Store
+.cache/
+.tools/node_modules/
+.tools/.DS_Store
+node_modules/
+# downloaded source data: not published, see README
+data/raw/
+# personal notes
+LATER.md
+TO-CHECK.md

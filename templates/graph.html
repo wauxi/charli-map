@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Graph — Charli XCX collaboration map</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Interactive graph of who worked with Charli XCX, A. G. Cook and SOPHIE, on released and unreleased tracks.">
+<link rel="stylesheet" href="assets/graph.css">
+<!--JSONLD-->
+<script src="https://unpkg.com/force-graph@1.47.4/dist/force-graph.min.js"></script>
+<script type="module" src="assets/graph.js"></script>
+</head>
+<body data-view="tracks">
+<div id="graph"><div id="loading">Loading the graph…</div></div>
+
+<div class="hud-top-left">
+  <div class="title-pill">
+    <a class="back" href="index.html">← Map</a>
+    <span class="sep">·</span>
+    <h1>Collaboration graph</h1>
+    <span class="sep">·</span>
+    <span id="stats" class="sub"></span>
+  </div>
+  <div class="search-row">
+    <div class="searchbox">
+      <input type="text" id="search" placeholder="Search person or track…" autocomplete="off" spellcheck="false" aria-label="Search a person or a track">
+      <button id="clearSearch" class="clear" title="Clear" hidden>×</button>
+      <ul id="sugg" hidden></ul>
+    </div>
+    <button id="fit" class="icon-btn" title="Zoom to fit" aria-label="Zoom to fit"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="4.5"/><path d="M8 1v3.5M8 11.5V15M1 8h3.5M11.5 8H15"/></svg></button>
+  </div>
+</div>
+
+<div id="infoWrap" class="info-card" hidden>
+  <div id="info"></div>
+</div>
+
+<button id="panelToggle" class="panel-toggle" title="Toggle graph settings" aria-expanded="true">⚙</button>
+
+<aside id="panel">
+  <div class="panel-head">
+    <span>Graph settings</span>
+    <button id="panelClose" class="icon-close" title="Collapse panel">×</button>
+  </div>
+
+  <div class="seg" id="view">
+    <button data-view="tracks" class="on">People + tracks</button>
+    <button data-view="people">People only</button>
+  </div>
+
+  <details open>
+    <summary>Tracks</summary>
+    <div id="status">
+      <label class="row"><input type="checkbox" value="released" checked><span class="sw" style="background:#565b68"></span><span>Released</span><span class="count"></span></label>
+      <label class="row"><input type="checkbox" value="leaked" checked><span class="sw" style="border:1.5px solid #5cc8ff"></span><span>Unreleased, leaked</span><span class="count"></span></label>
+      <label class="row"><input type="checkbox" value="unleaked" checked><span class="sw" style="border:1.5px solid #ff5c8a"></span><span>Unreleased, not leaked</span><span class="count"></span></label>
+      <label class="row" title="The wiki does not say whether the track leaked: to be checked by hand"><input type="checkbox" value="unreleased" checked><span class="sw q">?</span><span>Unreleased, to check</span><span class="count"></span></label>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Filters</summary>
+    <div class="set">
+      <div class="top"><span>Timeline</span><span id="yearv"></span></div>
+      <div class="yearrow"><button id="play" title="Play year by year">▶</button><input type="range" id="year"></div>
+    </div>
+    <div class="set">
+      <div class="top"><span>Album / Era</span></div>
+      <select id="album"><option value="">All albums and eras</option></select>
+    </div>
+    <div class="set">
+      <div class="top"><span>Min tracks per person</span><span id="minv">2</span></div>
+      <input type="range" id="min" min="1" max="10" value="2">
+    </div>
+  </details>
+
+  <details>
+    <summary>Groups &amp; roles</summary>
+    <div id="roles"></div>
+    <div class="legend">
+      <div><span class="sw" style="background:#a882ff"></span>Charli, A. G. Cook, SOPHIE</div>
+      <div><span class="sw" style="background:#b8bcc8"></span>Person (released)</div>
+      <div><span class="sw" style="background:#ff8c42"></span>Person (unreleased only)</div>
+    </div>
+  </details>
+
+  <details>
+    <summary>Display</summary>
+    <label class="toggle">Colour links by role<input type="checkbox" id="colorLinks"></label>
+    <label class="toggle">Arrows (person → track)<input type="checkbox" id="arrows"></label>
+    <div class="set"><div class="top"><span>Text fade threshold</span><span id="fadev"></span></div>
+      <input type="range" id="fade" min="0.3" max="6" step="0.1"></div>
+    <div class="set"><div class="top"><span>Node size</span><span id="nodeSizev"></span></div>
+      <input type="range" id="nodeSize" min="0.3" max="3" step="0.05"></div>
+    <div class="set"><div class="top"><span>Link thickness</span><span id="linkWidthv"></span></div>
+      <input type="range" id="linkWidth" min="0.2" max="4" step="0.05"></div>
+    <button id="animate" title="Nodes appear year by year">Animate by year</button>
+    <button id="resetCfg">Reset settings</button>
+  </details>
+
+</aside>
+</body>
+</html>

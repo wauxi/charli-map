@@ -1,0 +1,26 @@
+# CQ1. Who worked on track X (including its remixes), and in what role?
+# The track is found by its title, together with every track based on it (schema:isBasedOn = remix).
+# The role is the class of the Credit node (ProducerCredit, WriterCredit…); the source is prov:wasDerivedFrom.
+# Change "von dutch" to any other title (lower case).
+# Needs the vocabulary loaded: the role is found through rdfs:subClassOf mc:Credit.
+PREFIX schema: <https://schema.org/>
+PREFIX mc:     <https://example.github.io/charli-map/vocab#>
+PREFIX prov:   <http://www.w3.org/ns/prov#>
+PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:    <http://www.w3.org/2002/07/owl#>
+
+SELECT ?t ?track ?person ?role (GROUP_CONCAT(DISTINCT STR(?src); separator=" ") AS ?sources)
+WHERE {
+  ?orig a schema:MusicRecording ;        # not the #composition node, which has the same name
+        schema:name ?n . FILTER(LCASE(?n) = "von dutch")
+  ?t schema:isBasedOn? ?orig .            # the track itself (0 steps) or a remix of it (1 step)
+  ?t schema:name ?track ;
+     mc:hasCredit ?c .
+  ?c a ?roleClass ;
+     mc:creditedAgent/schema:name ?person .
+  ?roleClass rdfs:subClassOf mc:Credit .
+  BIND(STRAFTER(STR(?roleClass), "#") AS ?role)
+  OPTIONAL { ?c prov:wasDerivedFrom ?src }
+}
+GROUP BY ?t ?track ?person ?role       # by IRI: a remix often has the same title as the original
+ORDER BY ?t ?role ?person

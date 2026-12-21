@@ -1,0 +1,27 @@
+{
+  "name": "charli-collab-map",
+  "private": true,
+  "type": "module",
+  "description": "Charli XCX collaboration map \u2014 Data Semantics for Arts, University of Genoa",
+  "scripts": {
+    "fetch": "node scripts/fetch/musicbrainz.mjs && node scripts/fetch/musicbrainz-others.mjs && node scripts/fetch/fandom.mjs charli && node scripts/fetch/fandom.mjs sophie && node scripts/fetch/fandom.mjs charli-released && node scripts/fetch/fandom.mjs sophie-released && node scripts/fetch/discogs.mjs",
+    "fetch:wikidata": "node scripts/fetch/wikidata.mjs",
+    "data": "node scripts/build-data.mjs",
+    "site": "node scripts/site/build.mjs && node scripts/collect.mjs",
+    "build": "npm run data && npm run site",
+    "serve": "python3 -m http.server 8765 --directory docs",
+    "tools": "npm install --silent --prefix .tools",
+    "queries": "node scripts/run-queries.mjs",
+    "validate": "node scripts/validate.mjs",
+    "all": "npm run build && npm run queries && npm run validate"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "tools": {
+    "node": "tested with v26",
+    "oxigraph": "0.5.14 (browser: jsDelivr; node: npm run queries)",
+    "python": "3 (only for npm run serve)",
+    "protege": "5.6 + HermiT reasoner \u2014 T-Box consistency check still to be done (export goes to ontology/)"
+  }
+}

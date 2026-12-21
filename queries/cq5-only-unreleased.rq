@@ -1,0 +1,22 @@
+# CQ5. Who is visible only through unreleased tracks?
+# The person is credited on an unreleased recording and on NO released one.
+PREFIX schema: <https://schema.org/>
+PREFIX mc:     <https://example.github.io/charli-map/vocab#>
+PREFIX prov:   <http://www.w3.org/ns/prov#>
+PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:    <http://www.w3.org/2002/07/owl#>
+
+SELECT ?p ?name (COUNT(DISTINCT ?t) AS ?unreleasedTracks)
+WHERE {
+  ?t a mc:UnreleasedRecording ;
+     mc:hasCredit/mc:creditedAgent ?p .
+  ?p schema:name ?name .
+  # MINUS takes away everybody who is credited on a released recording.
+  # FILTER NOT EXISTS gives the same answer, but is checked again for every person: up to 100 times slower.
+  MINUS {
+    ?r mc:hasCredit/mc:creditedAgent ?p .
+    FILTER NOT EXISTS { ?r a mc:UnreleasedRecording }
+  }
+}
+GROUP BY ?p ?name
+ORDER BY DESC(?unreleasedTracks) ?name

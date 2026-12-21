@@ -1,0 +1,153 @@
+@prefix mc:      <https://wauxi.github.io/charli-map/vocab#> .
+@prefix schema:  <https://schema.org/> .
+@prefix prov:    <http://www.w3.org/ns/prov#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+# The vocabulary (T-Box): classes and properties only, no individuals. Hand-written source file.
+# Same principle as EDM: reuse schema.org (and PROV-O for provenance) and add only what is missing.
+
+<https://wauxi.github.io/charli-map/vocab>
+    a owl:Ontology ;
+    rdfs:label "Music Collaboration vocabulary (mc)"@en ;
+    owl:versionInfo "0.4 (2026-12-22)" ;
+    rdfs:comment "Extension of schema.org for unreleased recordings, credit roles and the provenance of credits around Charli XCX, A. G. Cook and SOPHIE."@en ;
+    dcterms:source <https://schema.org/> , <http://www.w3.org/ns/prov#> .
+
+# ---------- External terms we build on ----------
+schema:MusicRecording a owl:Class .
+schema:Person         a owl:Class .
+schema:MusicGroup     a owl:Class .
+schema:byArtist       a owl:ObjectProperty .
+schema:contributor    a owl:ObjectProperty .
+prov:wasDerivedFrom   a owl:ObjectProperty .
+prov:Attribution      a owl:Class .
+prov:agent            a owl:ObjectProperty .
+prov:Agent            a owl:Class .
+prov:qualifiedAttribution a owl:ObjectProperty .
+
+# =====================================================================
+# 1. Unreleased recordings
+# =====================================================================
+mc:UnreleasedRecording
+    a owl:Class ;
+    rdfs:subClassOf schema:MusicRecording ;
+    rdfs:label "Unreleased recording"@en ;
+    rdfs:comment "A recording that was never officially released by the artist."@en .
+
+mc:LeakedRecording
+    a owl:Class ;
+    rdfs:subClassOf mc:UnreleasedRecording ;
+    owl:disjointWith mc:UnleakedRecording ;
+    rdfs:label "Leaked recording"@en ;
+    rdfs:comment "An unreleased recording whose audio (full or snippet) circulated publicly without an official release."@en .
+
+mc:UnleakedRecording
+    a owl:Class ;
+    rdfs:subClassOf mc:UnreleasedRecording ;
+    rdfs:label "Unleaked recording"@en ;
+    rdfs:comment "An unreleased recording known only by its title or credits; the audio has not circulated."@en .
+
+# =====================================================================
+# 2. Credit — one agent's participation in one recording as a node of its own (a qualified
+#    relation, like an event in CIDOC CRM): who, in which role, and where the fact comes from.
+#    It is the PROV-O qualified-attribution pattern (prov:Attribution + prov:agent), specialised by role.
+#    Why not schema:Role: there the role is a text value (roleName) inside the property. Here every role is
+#    a class with its own definition, easy to query, and the node follows a ready pattern of PROV-O.
+# =====================================================================
+mc:Credit
+    a owl:Class ;
+    rdfs:subClassOf prov:Attribution ;
+    rdfs:label "Credit"@en ;
+    rdfs:comment "The participation of one agent in one recording in one role, with the source the fact comes from."@en .
+
+mc:PerformerCredit         a owl:Class ; rdfs:subClassOf mc:Credit ; rdfs:label "Performer credit"@en ;
+    rdfs:comment "The main artist the recording is released (or, if unreleased, listed) under."@en .
+mc:FeaturingCredit         a owl:Class ; rdfs:subClassOf mc:Credit ; rdfs:label "Featuring credit"@en ;
+    rdfs:comment "A guest artist named after “feat.”, not the main artist of the recording."@en .
+mc:ProducerCredit          a owl:Class ; rdfs:subClassOf mc:Credit ; rdfs:label "Producer credit"@en ;
+    rdfs:comment "Who produced the recording: made or directed its sound, including co-producers and programming."@en .
+mc:WriterCredit            a owl:Class ; rdfs:subClassOf mc:Credit ; rdfs:label "Writer credit"@en ;
+    rdfs:comment "Who wrote the song: music or lyrics. In the direct markup this person is the schema:composer of the composition."@en .
+mc:RemixerCredit           a owl:Class ; rdfs:subClassOf mc:Credit ; rdfs:label "Remixer credit"@en ;
+    rdfs:comment "Who made a new version (remix) out of an existing recording."@en .
+mc:MixingCredit            a owl:Class ; rdfs:subClassOf mc:Credit ; rdfs:label "Mixing credit"@en ;
+    rdfs:comment "Who mixed the finished parts of the recording together."@en .
+mc:RecordingEngineerCredit a owl:Class ; rdfs:subClassOf mc:Credit ; rdfs:label "Recording engineer credit"@en ;
+    rdfs:comment "Who recorded or engineered the sound in the studio."@en .
+mc:VocalCredit             a owl:Class ; rdfs:subClassOf mc:Credit ; rdfs:label "Vocal credit"@en ;
+    rdfs:comment "Whose voice is heard, where a source states it separately, whether or not the person is named as an artist."@en .
+
+mc:hasCredit
+    a owl:ObjectProperty ;
+    rdfs:subPropertyOf prov:qualifiedAttribution ;
+    rdfs:domain schema:MusicRecording ;
+    rdfs:range mc:Credit ;
+    rdfs:label "has credit"@en .
+
+mc:creditedAgent
+    a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:subPropertyOf prov:agent ;
+    rdfs:range prov:Agent ;
+    rdfs:domain mc:Credit ;
+    rdfs:label "credited agent"@en ;
+    rdfs:comment "The person or group the credit is about (schema:Person or schema:MusicGroup)."@en .
+
+# Provenance uses the existing W3C PROV-O property instead of a new one. Its domain is prov:Entity, so under
+# PROV-O a Credit is also an Entity: the credit is read as a statement derived from the source page.
+# PROV-O does not declare Attribution and Entity disjoint, so this is consistent.
+#   <credit> prov:wasDerivedFrom <https://www.discogs.com/release/...>
+
+# =====================================================================
+# 3. Roles as direct properties of the recording.
+#    Every role is stated twice, on purpose: as a plain property of the recording (schema:byArtist,
+#    schema:producer, composer…, so that any schema.org consumer such as a search engine understands it)
+#    and as a mc:Credit node (role + agent + source, for provenance and for our own queries).
+#    We add a direct property only where schema.org has none and a competency question needs it;
+#    mixing, engineering and vocals stay in the Credit nodes only.
+# =====================================================================
+mc:featuredArtist
+    a owl:ObjectProperty ;
+    rdfs:subPropertyOf schema:contributor ;   # not schema:byArtist: a guest is not the main artist of the track
+    rdfs:domain schema:MusicRecording ;
+    rdfs:range prov:Agent ;
+    rdfs:label "featured artist"@en ;
+    rdfs:comment "A guest artist on the recording."@en .
+
+mc:remixer
+    a owl:ObjectProperty ;
+    rdfs:subPropertyOf schema:contributor ;
+    rdfs:domain schema:MusicRecording ;
+    rdfs:range prov:Agent ;
+    rdfs:label "remixer"@en ;
+    rdfs:comment "Who made this remix."@en .
+
+# =====================================================================
+# 4. "Worked together" — a symmetric property: the reasoner derives the other direction.
+#    If A mc:collaboratedWith B, then B mc:collaboratedWith A.
+# =====================================================================
+mc:collaboratedWith
+    a owl:ObjectProperty , owl:SymmetricProperty ;
+    rdfs:domain prov:Agent ;
+    rdfs:range prov:Agent ;
+    rdfs:label "collaborated with"@en ;
+    rdfs:comment "Two agents are credited on at least one common recording."@en .
+
+# =====================================================================
+# 5. Eras (periods of Charli XCX's work, as on the Charli XCX Wiki)
+#    Used to group unreleased recordings: "what was recorded in the Brat era".
+# =====================================================================
+mc:Era
+    a owl:Class ;
+    rdfs:label "Era"@en ;
+    rdfs:comment "A period of an artist's work, usually named after the album it led to (e.g. the Brat era)."@en .
+
+# Functional: one era per recording. If a recording ever got two eras, a reasoner would not report an
+# error but infer the two eras to be the same individual (owl:sameAs) — so the build keeps one era per track.
+mc:era
+    a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "era"@en ;
+    rdfs:comment "The era in which a recording was made."@en ;
+    rdfs:domain schema:MusicRecording ;
+    rdfs:range mc:Era .
