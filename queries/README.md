@@ -56,7 +56,7 @@ tracks” that `scripts/build-data.mjs` counts in the merged data (another progr
 Notes:
 
 - CQ1 needs the vocabulary: the role is found through `rdfs:subClassOf mc:Credit`. It groups by the track IRI,
-  because a remix often has the same title as the original (“360”, “Apple”…).
+  because different recordings can have the same title (“Grins” is on a 2012 mixtape and on True Romance).
 - CQ2–CQ5 give the same result with and without inference (the pages state the facts they use);
   the effect of inference is shown by `demo-inference.rq`.
 - SPARQL cannot return a whole path of unknown length, so CQ2 fixes the length (at most 2 in our data:

@@ -4,7 +4,8 @@
 import { SINGLES, OTHERS, UNRELEASED, file, raw, exists, readJson, writeJson } from "../config.mjs";
 
 // В старых скачанных файлах «альбомы» подписаны по-русски — приводим к общим названиям
-const ALBUM_LABEL = { "Синглы": SINGLES, "Для других артистов": OTHERS, "Неизданное": UNRELEASED };
+const ALBUM_LABEL = { "Синглы": SINGLES, "Для других артистов": OTHERS, "Неизданное": UNRELEASED,
+  "Heartbreaks and Earthquakes - The Mixtape": "Heartbreaks and Earthquakes" }; // так альбом называется на обложке
 const albumLabel = (a) => ALBUM_LABEL[a] || a;
 const mb = readJson(raw("musicbrainz.json"));
 for (const t of mb.tracks) t.album = albumLabel(t.album);
@@ -75,10 +76,9 @@ for (const otherFile of ["musicbrainz-others.json", "musicbrainz-remixes.json"])
 
 // id записи, склеенной с другой → id оставшейся (Discogs и Wikidata ссылаются на старые id)
 const trackAlias = new Map();
-// Одна песня — две записи в MusicBrainz на одном альбоме (например, explicit и clean версии «Guess»
-// на ремикс-альбоме Brat). Одинаковое название + альбом + артист → оставляем одну запись,
+// Одна песня — две записи в MusicBrainz на одном альбоме (например, explicit и clean версии). Одинаковое название + альбом + артист → оставляем одну запись,
 // роли второй переносим на неё, а её id запоминаем (sameAs на обе записи MusicBrainz).
-// Между разными альбомами так не склеиваем: ремикс «360» называется так же, как оригинал.
+// Между разными альбомами так не склеиваем.
 {
   const first = new Map(), drop = new Map();
   for (const t of tracks) {
@@ -219,6 +219,8 @@ for (const mt of manual.tracks || []) {
 
 // Manual overrides for tracks that MusicBrainz or wiki-released marked as released without an official release
 // Точные даты выхода, которых нет ни в MusicBrainz, ни в старой загрузке вики
+// Название, которое на альбоме пишется иначе, чем у записи в MusicBrainz («Open up», «OOH»)
+for (const x of manual.titles || []) { const t = tracks.find((y) => y.id === x.id); if (t) t.title = x.title; }
 for (const x of manual.dates || []) { const t = tracks.find((y) => y.id === x.id); if (t) { t.date = x.date; t.year = x.date.slice(0, 4); } }
 for (const ov of manual.unreleasedOverrides || []) {
   const t = tracks.find((x) => x.id === ov.id);
@@ -259,6 +261,7 @@ if (exists(raw("discogs.json"))) {
   const trackIds = new Set(tracks.map((t) => t.id));
   for (const c of dg.credits) {
     if (trackAlias.has(c.track)) c.track = trackAlias.get(c.track);
+    c.track = manual.sourceTracks?.[c.source] || c.track; // страница про другую версию песни (data/manual.json)
     if (!trackIds.has(c.track)) continue; // трек больше не входит в выборку (например, альбомы A. G. Cook)
     const pid = personId(c.person, "discogs");
     if (!pid) continue;

@@ -1,6 +1,6 @@
 // Разметка JSON-LD для каждой страницы: schema.org + наш словарь mc: + PROV-O (откуда факт).
 import { BASE, VOCAB } from "../../config.mjs";
-import { ROLES, STATUS, uri, people, tracks, creditsByTrack, isMb, mbTrackId, isGroup, inRealAlbum, collaborators, sourcesOf, data } from "./model.mjs";
+import { ROLES, STATUS, uri, people, tracks, creditsByTrack, isMb, mbTrackId, isGroup, inRealAlbum, albumsOf, collaborators, sourcesOf, data } from "./model.mjs";
 
 // @type "@id" — значение это ссылка (узел графа), а не строка: так sameAs ведёт на карточку Wikidata
 // как на Linked Data. Годы — xsd:gYear, а не просто текст.
@@ -69,7 +69,7 @@ export function trackJsonLd(t) {
   node["mc:hasCredit"] = creditNodes(t, cs);
   if (t.basedOn) node.isBasedOn = ref(uri.track(t.basedOn)); // ремикс → оригинал
   if (t.status === "released") {
-    if (inRealAlbum(t)) node.inAlbum = ref(uri.album(t.album));
+    if (inRealAlbum(t)) node.inAlbum = one(albumsOf(t).map((n) => ref(uri.album(n))));
     if (t.year) node.datePublished = t.year;
     const same = [...(isMb(t.id) ? [`https://musicbrainz.org/recording/${t.id}`] : []),
       ...(t.alsoIds || []).map((id) => `https://musicbrainz.org/recording/${id}`), // вторая запись той же песни
@@ -85,7 +85,7 @@ export function trackJsonLd(t) {
   }
   const graph = [node, ...[...new Set(cs.map((c) => c.person))].map(personNode)];
   if (t.era) graph.push({ "@id": uri.era(t.era), "@type": "mc:Era", name: `${t.era} era`, url: uri.era(t.era) });
-  if (inRealAlbum(t)) graph.push({ "@id": uri.album(t.album), "@type": "MusicAlbum", name: t.album, url: uri.album(t.album) });
+  for (const n of albumsOf(t)) graph.push({ "@id": uri.album(n), "@type": "MusicAlbum", name: n, url: uri.album(n) });
   return { "@context": CONTEXT, "@graph": graph };
 }
 

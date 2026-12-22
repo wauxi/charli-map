@@ -1,7 +1,7 @@
 // HTML-страницы сущностей (трек, человек, альбом, эра) и списков (люди, треки, главная).
 import { BASE, SINGLES, OTHERS } from "../../config.mjs";
 import { data, CHARLI, ROLES, STATUS, SOURCE_KINDS, uri, people, tracks, creditsByTrack, creditsByPerson, albums, eras,
-  isMb, mbTrackId, isGroup, inRealAlbum, remixesOf, sourcesOf, wikiName, collaborators, pathToCharli, onlyViaUnreleased } from "./model.mjs";
+  isMb, mbTrackId, isGroup, inRealAlbum, albumsOf, remixesOf, sourcesOf, wikiName, collaborators, pathToCharli, onlyViaUnreleased } from "./model.mjs";
 import { trackJsonLd, personJsonLd, albumJsonLd, eraJsonLd, websiteJsonLd, listJsonLd } from "./jsonld.mjs";
 import { page, esc, a, ext, rel, plural, filterBox } from "./html.mjs";
 
@@ -45,7 +45,7 @@ export function trackHtml(t) {
   const cs = (creditsByTrack.get(t.id) || []).slice().sort((x, y) => Object.keys(ROLES).indexOf(x.role) - Object.keys(ROLES).indexOf(y.role));
   const where = t.status !== "released"
     ? `${t.era ? `${a(u, uri.era(t.era), t.era)} era` : t.source?.includes("msmsmsm") ? "SOPHIE Wiki" : "era not given"}${t.year ? ` · recorded ${t.year}` : ""}`
-    : inRealAlbum(t) ? `album ${a(u, uri.album(t.album), t.album)}${t.year ? `, ${t.year}` : ""}`
+    : inRealAlbum(t) ? `album ${albumsOf(t).map((n) => a(u, uri.album(n), n)).join(" and ")}${t.year ? `, ${t.year}` : ""}`
     : `${t.album === OTHERS ? `song by ${esc(t.owner)}` : "single"}${t.year ? `, ${t.year}` : ""}`;
   const mbId = mbTrackId(t);
   const links = [mbId && ext(`https://musicbrainz.org/recording/${mbId}`, "MusicBrainz"),
@@ -152,7 +152,11 @@ ${co.length > 6 ? `<details class="more all"><summary>Everyone ${esc(p.name)} wo
 }
 
 // ---------- альбом и эра ----------
-const albumTracks = (al) => data.tracks.filter((t) => t.status === "released" && t.album === al.name);
+function albumTracks(al) {
+  const list = data.tracks.filter((t) => t.status === "released" && t.album === al.name);
+  for (const t of data.tracks) for (const x of t.alsoOn || []) if (x.album === al.name) list.splice(x.position - 1, 0, t); // на своё место
+  return list;
+}
 const albumDate = new Map(albums.map((al) => [al.name, albumTracks(al).map((t) => t.date).filter(Boolean).sort()[0] || al.year]));
 const albumsNewest = (list) => [...list].sort((x, y) => newest({ ...x, date: albumDate.get(x.name) }, { ...y, date: albumDate.get(y.name) }));
 

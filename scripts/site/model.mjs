@@ -34,8 +34,15 @@ function makeSlugs(kind, items, nameOf) {
   return out;
 }
 export const inRealAlbum = (t) => t.status === "released" && t.album !== SINGLES && t.album !== OTHERS;
-export const albums = [...new Map(data.tracks.filter(inRealAlbum)
-  .map((t) => [t.album, { name: t.album, owner: t.owner, year: t.year }])).values()];
+// Песня может быть на двух альбомах («Cloud Aura»: Super Ultra и True Romance) → alsoOn
+export const albumsOf = (t) => (inRealAlbum(t) ? [t.album, ...(t.alsoOn || []).map((x) => x.album)] : []);
+// Год альбома — год самой ранней его песни: бонусы переизданий («OOH» на PRODUCT) выходят позже
+export const albums = [...data.tracks.filter(inRealAlbum).reduce((m, t) => {
+  const al = m.get(t.album);
+  if (!al) m.set(t.album, { name: t.album, owner: t.owner, year: t.year });
+  else if (t.year && t.year < al.year) al.year = t.year;
+  return m;
+}, new Map()).values()];
 // Эры неизданных треков (Charli XCX Wiki): Brat, Crash…
 export const eras = [...new Set(data.tracks.filter((t) => t.status !== "released" && t.era).map((t) => t.era))];
 

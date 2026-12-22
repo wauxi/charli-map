@@ -22,5 +22,5 @@ WHERE {
   BIND(STRAFTER(STR(?roleClass), "#") AS ?role)
   OPTIONAL { ?c prov:wasDerivedFrom ?src }
 }
-GROUP BY ?t ?track ?person ?role       # by IRI: a remix often has the same title as the original
+GROUP BY ?t ?track ?person ?role       # by IRI: different recordings can have the same title
 ORDER BY ?t ?role ?person

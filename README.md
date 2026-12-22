@@ -13,11 +13,11 @@ An interactive map of who worked with Charli XCX, A. G. Cook and SOPHIE, on rele
 - How the circle of collaborators changed over the years: the graph has a timeline
 - What stayed unreleased, and which of those tracks leaked
 
-For example, A. G. Cook shares 135 tracks with Charli in this data, and 86 people and groups worked with both Charli and SOPHIE.
+For example, A. G. Cook shares 136 tracks with Charli in this data, and 86 people and groups worked with both Charli and SOPHIE.
 
 ## What is inside
 
-788 tracks, 744 people and groups, and 4,922 credits collected from MusicBrainz, Discogs and two fan wikis. Every credit keeps its source. Conflicts, duplicates and missing facts were resolved by hand in [`data/manual.json`](data/manual.json), and the [Data & quality](https://wauxi.github.io/charli-map/data.html) page describes the known limitations.
+789 tracks, 744 people and groups, and 4,933 credits collected from MusicBrainz, Discogs and two fan wikis. Every credit keeps its source. Conflicts, duplicates and missing facts were resolved by hand in [`data/manual.json`](data/manual.json), and the [Data & quality](https://wauxi.github.io/charli-map/data.html) page describes the known limitations.
 
 Student project for *Data Semantics for Arts*, University of Genoa. The data is also published in a machine-readable form (JSON-LD) with its own vocabulary and SPARQL queries.
 

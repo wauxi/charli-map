@@ -65,6 +65,7 @@ async function mbFetch(path) {
 }
 
 const people = new Map(); // id → { id, name }
+const BRAT_REMIXES = "1eb5ec6f-8f49-466b-a855-4906be6e565a"; // «Brat and it’s completely different but also still brat»
 const tracks = new Map(); // id → { id, title, album, year }
 const credits = []; // { track, person, role }
 const seen = new Set();
@@ -128,11 +129,28 @@ for (const [rgId, [albumTitle, owner]] of albumOrder) {
   const year = date.slice(0, 4);
   console.log(`${albumTitle}: ${full.media.reduce((n, m) => n + m.tracks.length, 0)} треков`);
 
+  let position = 0; // номер песни на альбоме, сквозной по всем дискам
   for (const medium of full.media) {
     for (const t of medium.tracks) {
       const rec = t.recording;
+      position++;
+      // Та же запись уже была на другом альбоме («Cloud Aura»: Super Ultra, потом True Romance) — отмечаем и второй.
+      // Второй диск ремикс-альбома Brat — это просто весь BRAT ещё раз, его не считаем
+      const known = tracks.get(rec.id);
+      if (known && rgId !== BRAT_REMIXES && known.album !== albumTitle && !known.alsoOn?.some((x) => x.album === albumTitle))
+        (known.alsoOn ??= []).push({ album: albumTitle, position });
       if (tracks.has(rec.id) || /^\[[^\]]*\]$/.test(rec.title)) continue; // «[unknown]» и т. п. — не песни
-      tracks.set(rec.id, { id: rec.id, title: rec.title, album: albumTitle, owner, year, date });
+      const track = { id: rec.id, title: rec.title, album: albumTitle, owner, year, date };
+      if (rgId === BRAT_REMIXES) {
+        const [, ...guests] = rec["artist-credit"] || [];
+        // На этом альбоме гости входят в название: «360 featuring robyn & yung lean».
+        // MusicBrainz хранит их отдельно от названия, поэтому собираем обратно
+        if (guests.length) track.title += rec["artist-credit"].map((ac, i) => (i ? ac.name : "") + (ac.joinphrase || "")).join("");
+        // На втором диске — обычные песни. Те, что ещё не встретились на BRAT («Hello goodbye», «Guess»,
+        // «Spring breakers»), вышли на его делюкс-издании через три дня после альбома
+        else Object.assign(track, { album: "BRAT", date: "2024-06-10" });
+      }
+      tracks.set(rec.id, track);
 
       // Исполнители: первый — основной, остальные — featuring
       (rec["artist-credit"] || []).forEach((ac, i) => {

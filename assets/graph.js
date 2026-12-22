@@ -171,7 +171,7 @@ function passesFilters(id) {
   if (!state.status.has(tracks.get(id).status)) return false;
   if (state.album) {
     const t = tracks.get(id);
-    if (state.album.startsWith("era:") ? t.era !== state.album.slice(4) : t.album !== state.album) return false;
+    if (state.album.startsWith("era:") ? t.era !== state.album.slice(4) : t.album !== state.album && !t.alsoOn?.some((x) => x.album === state.album)) return false;
   }
   return true;
 }

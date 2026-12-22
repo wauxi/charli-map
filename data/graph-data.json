@@ -7069,7 +7069,7 @@
   {
    "id": "713ac0aa-6641-43e0-a17a-f361d242ef10",
    "title": "Champagne Coast",
-   "album": "Heartbreaks and Earthquakes - The Mixtape",
+   "album": "Heartbreaks and Earthquakes",
    "owner": "Charli xcx",
    "year": "2012",
    "date": "2012-06-12",
@@ -7078,7 +7078,7 @@
   {
    "id": "86f7b965-dec1-421b-9ddd-2164ecd51497",
    "title": "How Can I",
-   "album": "Heartbreaks and Earthquakes - The Mixtape",
+   "album": "Heartbreaks and Earthquakes",
    "owner": "Charli xcx",
    "year": "2012",
    "date": "2012-06-12",
@@ -7087,7 +7087,7 @@
   {
    "id": "c82a959c-5537-44af-866d-b2f80fda7535",
    "title": "Grins",
-   "album": "Heartbreaks and Earthquakes - The Mixtape",
+   "album": "Heartbreaks and Earthquakes",
    "owner": "Charli xcx",
    "year": "2012",
    "date": "2012-06-12",
@@ -7096,7 +7096,7 @@
   {
    "id": "05fbb6d8-4fde-48ab-93b3-3720330e2bb5",
    "title": "So Far Away",
-   "album": "Heartbreaks and Earthquakes - The Mixtape",
+   "album": "Heartbreaks and Earthquakes",
    "owner": "Charli xcx",
    "year": "2012",
    "date": "2012-06-12",
@@ -7105,7 +7105,7 @@
   {
    "id": "ab30e103-9471-4509-b2e0-b131524c60c9",
    "title": "Dreams Money Can Buy",
-   "album": "Heartbreaks and Earthquakes - The Mixtape",
+   "album": "Heartbreaks and Earthquakes",
    "owner": "Charli xcx",
    "year": "2012",
    "date": "2012-06-12",
@@ -7114,7 +7114,7 @@
   {
    "id": "7ca90110-c123-448c-83a9-8e489b35e649",
    "title": "Lock You Up",
-   "album": "Heartbreaks and Earthquakes - The Mixtape",
+   "album": "Heartbreaks and Earthquakes",
    "owner": "Charli xcx",
    "year": "2012",
    "date": "2012-06-12",
@@ -7123,7 +7123,7 @@
   {
    "id": "4cde2fb4-8ed5-4026-b857-b3e501f54d2d",
    "title": "Spoons",
-   "album": "Heartbreaks and Earthquakes - The Mixtape",
+   "album": "Heartbreaks and Earthquakes",
    "owner": "Charli xcx",
    "year": "2012",
    "date": "2012-06-12",
@@ -7136,6 +7136,12 @@
    "owner": "Charli xcx",
    "year": "2012",
    "date": "2012-11-07",
+   "alsoOn": [
+    {
+     "album": "True Romance",
+     "position": 8
+    }
+   ],
    "status": "released"
   },
   {
@@ -7556,8 +7562,8 @@
    "title": "UNISIL",
    "album": "PRODUCT",
    "owner": "SOPHIE",
-   "year": "2015",
-   "date": "2015-11-26",
+   "year": "2021",
+   "date": "2021-01-28",
    "status": "released"
   },
   {
@@ -7571,11 +7577,11 @@
   },
   {
    "id": "03b3912a-06ae-448b-80be-64ef0d63d6ca",
-   "title": "Ooh",
+   "title": "OOH",
    "album": "PRODUCT",
    "owner": "SOPHIE",
-   "year": "2015",
-   "date": "2015-11-26",
+   "year": "2025",
+   "date": "2025-06-17",
    "status": "released"
   },
   {
@@ -8684,15 +8690,6 @@
    "wikidata": "Q142352708"
   },
   {
-   "id": "5a4a85f2-1bbc-4635-8910-5469fcd1c26e",
-   "title": "An Idea",
-   "album": "BRAT",
-   "owner": "Charli xcx",
-   "year": "2024",
-   "date": "2024-06-07",
-   "status": "released"
-  },
-  {
    "id": "9f6bdab9-e957-4f22-8220-98f1c317efe1",
    "title": "Intro (The Full Horror)",
    "album": "SOPHIE",
@@ -8838,7 +8835,7 @@
   },
   {
    "id": "7540279d-24e7-457c-9857-12f0dc896fff",
-   "title": "360",
+   "title": "360 featuring robyn & yung lean",
    "album": "Brat and it’s completely different but also still brat",
    "owner": "Charli xcx",
    "year": "2024",
@@ -8848,7 +8845,7 @@
   },
   {
    "id": "de639325-6009-412f-8ef1-306f3d0f865c",
-   "title": "Club classics",
+   "title": "Club classics featuring bb trickz",
    "album": "Brat and it’s completely different but also still brat",
    "owner": "Charli xcx",
    "year": "2024",
@@ -8858,7 +8855,7 @@
   },
   {
    "id": "1978242d-fb2f-4be9-85f2-4ffaa8530275",
-   "title": "Sympathy is a knife",
+   "title": "Sympathy is a knife featuring ariana grande",
    "album": "Brat and it’s completely different but also still brat",
    "owner": "Charli xcx",
    "year": "2024",
@@ -8868,7 +8865,7 @@
   },
   {
    "id": "d615b58d-d9e3-40bd-ae7e-748510e1155f",
-   "title": "I might say something stupid",
+   "title": "I might say something stupid featuring the 1975 & jon hopkins",
    "album": "Brat and it’s completely different but also still brat",
    "owner": "Charli xcx",
    "year": "2024",
@@ -8878,7 +8875,7 @@
   },
   {
    "id": "8ab2862b-8227-4856-8a7c-f8319191d912",
-   "title": "Talk talk",
+   "title": "Talk talk featuring troye sivan",
    "album": "Brat and it’s completely different but also still brat",
    "owner": "Charli xcx",
    "year": "2024",
@@ -8888,7 +8885,7 @@
   },
   {
    "id": "bc908b54-1d1a-4ffc-938a-9df1be422f67",
-   "title": "Von dutch a. g. cook remix",
+   "title": "Von dutch a. g. cook remix featuring addison rae",
    "album": "Brat and it’s completely different but also still brat",
    "owner": "Charli xcx",
    "year": "2024",
@@ -8898,7 +8895,7 @@
   },
   {
    "id": "04f2c611-bb29-44e6-beaa-8f6c76d75c20",
-   "title": "Everything is romantic",
+   "title": "Everything is romantic featuring caroline polachek",
    "album": "Brat and it’s completely different but also still brat",
    "owner": "Charli xcx",
    "year": "2024",
@@ -8908,7 +8905,7 @@
   },
   {
    "id": "13e55560-dd59-4155-9d86-76f5c0bf3067",
-   "title": "Rewind",
+   "title": "Rewind featuring bladee",
    "album": "Brat and it’s completely different but also still brat",
    "owner": "Charli xcx",
    "year": "2024",
@@ -8918,7 +8915,7 @@
   },
   {
    "id": "7d18f93e-9688-4b27-a4ce-51d3c7936f71",
-   "title": "So I",
+   "title": "So I featuring a. g. cook",
    "album": "Brat and it’s completely different but also still brat",
    "owner": "Charli xcx",
    "year": "2024",
@@ -8928,7 +8925,7 @@
   },
   {
    "id": "60b5a199-5013-4465-b7a1-871ff9687c70",
-   "title": "Girl, so confusing",
+   "title": "Girl, so confusing featuring lorde",
    "album": "Brat and it’s completely different but also still brat",
    "owner": "Charli xcx",
    "year": "2024",
@@ -8938,7 +8935,7 @@
   },
   {
    "id": "8c3d6064-283d-4d16-ba3e-f809cebcc650",
-   "title": "Apple",
+   "title": "Apple featuring the japanese house",
    "album": "Brat and it’s completely different but also still brat",
    "owner": "Charli xcx",
    "year": "2024",
@@ -8948,7 +8945,7 @@
   },
   {
    "id": "26a2d474-fa54-4d9e-9c77-5ee94b7b5204",
-   "title": "B2b",
+   "title": "B2b featuring tinashe",
    "album": "Brat and it’s completely different but also still brat",
    "owner": "Charli xcx",
    "year": "2024",
@@ -8958,7 +8955,7 @@
   },
   {
    "id": "1de2829e-9de3-466c-87b2-151b71e79ecc",
-   "title": "Mean girls",
+   "title": "Mean girls featuring julian casablancas",
    "album": "Brat and it’s completely different but also still brat",
    "owner": "Charli xcx",
    "year": "2024",
@@ -8968,7 +8965,7 @@
   },
   {
    "id": "34c8af58-d5b2-4054-97f9-7a8b9b8ec0b6",
-   "title": "I think about it all the time",
+   "title": "I think about it all the time featuring bon iver",
    "album": "Brat and it’s completely different but also still brat",
    "owner": "Charli xcx",
    "year": "2024",
@@ -8978,7 +8975,7 @@
   },
   {
    "id": "45cfecd7-fd43-45d5-a530-94ef921617b8",
-   "title": "365",
+   "title": "365 featuring shygirl",
    "album": "Brat and it’s completely different but also still brat",
    "owner": "Charli xcx",
    "year": "2024",
@@ -8988,35 +8985,49 @@
   },
   {
    "id": "8a1aba5a-c84b-4499-8d8b-5a8dd19fe863",
-   "title": "Guess",
+   "title": "Guess featuring billie eilish",
    "album": "Brat and it’s completely different but also still brat",
    "owner": "Charli xcx",
    "year": "2024",
    "date": "2024-10-11",
    "status": "released",
-   "alsoIds": [
-    "1f007f75-2629-46e8-9dd3-e22067bb1d43"
-   ]
+   "basedOn": "1f007f75-2629-46e8-9dd3-e22067bb1d43"
   },
   {
    "id": "c2019207-610a-4e61-b1bd-dfd2337d20a2",
-   "title": "Spring breakers",
+   "title": "Spring breakers featuring kesha",
    "album": "Brat and it’s completely different but also still brat",
    "owner": "Charli xcx",
    "year": "2024",
    "date": "2024-10-11",
    "status": "released",
-   "alsoIds": [
-    "21c5e2dc-5165-4937-a03c-24a6e2b36ec9"
-   ]
+   "basedOn": "21c5e2dc-5165-4937-a03c-24a6e2b36ec9"
   },
   {
    "id": "26f0dc0e-69d5-4f44-8262-09a20ac7afec",
    "title": "Hello goodbye",
-   "album": "Brat and it’s completely different but also still brat",
+   "album": "BRAT",
    "owner": "Charli xcx",
    "year": "2024",
-   "date": "2024-10-11",
+   "date": "2024-06-10",
+   "status": "released"
+  },
+  {
+   "id": "1f007f75-2629-46e8-9dd3-e22067bb1d43",
+   "title": "Guess",
+   "album": "BRAT",
+   "owner": "Charli xcx",
+   "year": "2024",
+   "date": "2024-06-10",
+   "status": "released"
+  },
+  {
+   "id": "21c5e2dc-5165-4937-a03c-24a6e2b36ec9",
+   "title": "Spring breakers",
+   "album": "BRAT",
+   "owner": "Charli xcx",
+   "year": "2024",
+   "date": "2024-06-10",
    "status": "released"
   },
   {
@@ -9075,7 +9086,7 @@
   },
   {
    "id": "66d8cd65-66b3-4118-bfd0-af536e9c20fa",
-   "title": "Open Up",
+   "title": "Open up",
    "album": "Wuthering Heights",
    "owner": "Charli xcx",
    "year": "2026",
@@ -24707,12 +24718,6 @@
    ]
   },
   {
-   "track": "5a4a85f2-1bbc-4635-8910-5469fcd1c26e",
-   "person": "260b6184-8828-48eb-945c-bc4cb6fc34ca",
-   "role": "performer",
-   "source": "musicbrainz"
-  },
-  {
    "track": "9f6bdab9-e957-4f22-8220-98f1c317efe1",
    "person": "774b02d7-5056-4b0f-9d69-a82b6ae27cde",
    "role": "performer",
@@ -26792,10 +26797,7 @@
    "track": "8a1aba5a-c84b-4499-8d8b-5a8dd19fe863",
    "person": "260b6184-8828-48eb-945c-bc4cb6fc34ca",
    "role": "performer",
-   "source": "musicbrainz",
-   "alsoFrom": [
-    "https://charlixcx.fandom.com/wiki/Guess"
-   ]
+   "source": "musicbrainz"
   },
   {
    "track": "8a1aba5a-c84b-4499-8d8b-5a8dd19fe863",
@@ -26837,11 +26839,7 @@
    "track": "8a1aba5a-c84b-4499-8d8b-5a8dd19fe863",
    "person": "7fe3380a-8e35-48d1-ac5a-174fe6b5060b",
    "role": "producer",
-   "source": "musicbrainz",
-   "alsoFrom": [
-    "https://charlixcx.fandom.com/wiki/Guess",
-    "https://www.discogs.com/release/32261274-Charli-XCX-Guess-Spring-Breakers"
-   ]
+   "source": "musicbrainz"
   },
   {
    "track": "8a1aba5a-c84b-4499-8d8b-5a8dd19fe863",
@@ -26865,11 +26863,7 @@
    "track": "8a1aba5a-c84b-4499-8d8b-5a8dd19fe863",
    "person": "383d6203-8dac-48dc-8faa-808d01932663",
    "role": "writer",
-   "source": "musicbrainz",
-   "alsoFrom": [
-    "https://charlixcx.fandom.com/wiki/Guess",
-    "https://www.discogs.com/release/32261274-Charli-XCX-Guess-Spring-Breakers"
-   ]
+   "source": "musicbrainz"
   },
   {
    "track": "8a1aba5a-c84b-4499-8d8b-5a8dd19fe863",
@@ -26877,8 +26871,6 @@
    "role": "writer",
    "source": "musicbrainz",
    "alsoFrom": [
-    "https://charlixcx.fandom.com/wiki/Guess",
-    "https://www.discogs.com/release/32261274-Charli-XCX-Guess-Spring-Breakers",
     "https://www.discogs.com/release/31377609-Charli-XCX-Featuring-Billie-Eilish-Guess"
    ]
   },
@@ -26906,8 +26898,6 @@
    "role": "writer",
    "source": "musicbrainz",
    "alsoFrom": [
-    "https://charlixcx.fandom.com/wiki/Guess",
-    "https://www.discogs.com/release/32261274-Charli-XCX-Guess-Spring-Breakers",
     "https://www.discogs.com/release/31377609-Charli-XCX-Featuring-Billie-Eilish-Guess"
    ]
   },
@@ -26915,10 +26905,7 @@
    "track": "c2019207-610a-4e61-b1bd-dfd2337d20a2",
    "person": "260b6184-8828-48eb-945c-bc4cb6fc34ca",
    "role": "performer",
-   "source": "musicbrainz",
-   "alsoFrom": [
-    "https://charlixcx.fandom.com/wiki/Spring_breakers"
-   ]
+   "source": "musicbrainz"
   },
   {
    "track": "c2019207-610a-4e61-b1bd-dfd2337d20a2",
@@ -26936,11 +26923,7 @@
    "track": "c2019207-610a-4e61-b1bd-dfd2337d20a2",
    "person": "5706885b-7712-4be3-b809-db026e07d3a7",
    "role": "producer",
-   "source": "musicbrainz",
-   "alsoFrom": [
-    "https://charlixcx.fandom.com/wiki/Spring_breakers",
-    "https://www.discogs.com/release/32261274-Charli-XCX-Guess-Spring-Breakers"
-   ]
+   "source": "musicbrainz"
   },
   {
    "track": "c2019207-610a-4e61-b1bd-dfd2337d20a2",
@@ -26964,31 +26947,19 @@
    "track": "c2019207-610a-4e61-b1bd-dfd2337d20a2",
    "person": "260b6184-8828-48eb-945c-bc4cb6fc34ca",
    "role": "writer",
-   "source": "musicbrainz",
-   "alsoFrom": [
-    "https://charlixcx.fandom.com/wiki/Spring_breakers",
-    "https://www.discogs.com/release/32261274-Charli-XCX-Guess-Spring-Breakers"
-   ]
+   "source": "musicbrainz"
   },
   {
    "track": "c2019207-610a-4e61-b1bd-dfd2337d20a2",
    "person": "b12ef43e-72ad-43d0-b216-a8cd32f78852",
    "role": "writer",
-   "source": "musicbrainz",
-   "alsoFrom": [
-    "https://charlixcx.fandom.com/wiki/Spring_breakers",
-    "https://www.discogs.com/release/32261274-Charli-XCX-Guess-Spring-Breakers"
-   ]
+   "source": "musicbrainz"
   },
   {
    "track": "c2019207-610a-4e61-b1bd-dfd2337d20a2",
    "person": "5706885b-7712-4be3-b809-db026e07d3a7",
    "role": "writer",
-   "source": "musicbrainz",
-   "alsoFrom": [
-    "https://charlixcx.fandom.com/wiki/Spring_breakers",
-    "https://www.discogs.com/release/32261274-Charli-XCX-Guess-Spring-Breakers"
-   ]
+   "source": "musicbrainz"
   },
   {
    "track": "c2019207-610a-4e61-b1bd-dfd2337d20a2",
@@ -27000,11 +26971,7 @@
    "track": "c2019207-610a-4e61-b1bd-dfd2337d20a2",
    "person": "27f3dbcc-097c-41ad-8bbb-9dd0e0117cda",
    "role": "writer",
-   "source": "musicbrainz",
-   "alsoFrom": [
-    "https://charlixcx.fandom.com/wiki/Spring_breakers",
-    "https://www.discogs.com/release/32261274-Charli-XCX-Guess-Spring-Breakers"
-   ]
+   "source": "musicbrainz"
   },
   {
    "track": "26f0dc0e-69d5-4f44-8262-09a20ac7afec",
@@ -27049,7 +27016,77 @@
    ]
   },
   {
-   "track": "c2019207-610a-4e61-b1bd-dfd2337d20a2",
+   "track": "1f007f75-2629-46e8-9dd3-e22067bb1d43",
+   "person": "260b6184-8828-48eb-945c-bc4cb6fc34ca",
+   "role": "performer",
+   "source": "musicbrainz",
+   "alsoFrom": [
+    "https://charlixcx.fandom.com/wiki/Guess"
+   ]
+  },
+  {
+   "track": "1f007f75-2629-46e8-9dd3-e22067bb1d43",
+   "person": "430c1e5b-6aef-4040-b551-ccda4d0400c3",
+   "role": "mixing",
+   "source": "musicbrainz"
+  },
+  {
+   "track": "1f007f75-2629-46e8-9dd3-e22067bb1d43",
+   "person": "7fe3380a-8e35-48d1-ac5a-174fe6b5060b",
+   "role": "producer",
+   "source": "musicbrainz",
+   "alsoFrom": [
+    "https://charlixcx.fandom.com/wiki/Guess",
+    "https://www.discogs.com/release/32261274-Charli-XCX-Guess-Spring-Breakers"
+   ]
+  },
+  {
+   "track": "1f007f75-2629-46e8-9dd3-e22067bb1d43",
+   "person": "383d6203-8dac-48dc-8faa-808d01932663",
+   "role": "writer",
+   "source": "musicbrainz",
+   "alsoFrom": [
+    "https://charlixcx.fandom.com/wiki/Guess",
+    "https://www.discogs.com/release/32261274-Charli-XCX-Guess-Spring-Breakers"
+   ]
+  },
+  {
+   "track": "1f007f75-2629-46e8-9dd3-e22067bb1d43",
+   "person": "260b6184-8828-48eb-945c-bc4cb6fc34ca",
+   "role": "writer",
+   "source": "musicbrainz",
+   "alsoFrom": [
+    "https://charlixcx.fandom.com/wiki/Guess",
+    "https://www.discogs.com/release/32261274-Charli-XCX-Guess-Spring-Breakers"
+   ]
+  },
+  {
+   "track": "1f007f75-2629-46e8-9dd3-e22067bb1d43",
+   "person": "7fe3380a-8e35-48d1-ac5a-174fe6b5060b",
+   "role": "writer",
+   "source": "musicbrainz",
+   "alsoFrom": [
+    "https://charlixcx.fandom.com/wiki/Guess",
+    "https://www.discogs.com/release/32261274-Charli-XCX-Guess-Spring-Breakers"
+   ]
+  },
+  {
+   "track": "21c5e2dc-5165-4937-a03c-24a6e2b36ec9",
+   "person": "260b6184-8828-48eb-945c-bc4cb6fc34ca",
+   "role": "performer",
+   "source": "musicbrainz",
+   "alsoFrom": [
+    "https://charlixcx.fandom.com/wiki/Spring_breakers"
+   ]
+  },
+  {
+   "track": "21c5e2dc-5165-4937-a03c-24a6e2b36ec9",
+   "person": "430c1e5b-6aef-4040-b551-ccda4d0400c3",
+   "role": "mixing",
+   "source": "musicbrainz"
+  },
+  {
+   "track": "21c5e2dc-5165-4937-a03c-24a6e2b36ec9",
    "person": "b12ef43e-72ad-43d0-b216-a8cd32f78852",
    "role": "producer",
    "source": "musicbrainz",
@@ -27059,9 +27096,49 @@
    ]
   },
   {
-   "track": "c2019207-610a-4e61-b1bd-dfd2337d20a2",
+   "track": "21c5e2dc-5165-4937-a03c-24a6e2b36ec9",
+   "person": "5706885b-7712-4be3-b809-db026e07d3a7",
+   "role": "producer",
+   "source": "musicbrainz",
+   "alsoFrom": [
+    "https://charlixcx.fandom.com/wiki/Spring_breakers",
+    "https://www.discogs.com/release/32261274-Charli-XCX-Guess-Spring-Breakers"
+   ]
+  },
+  {
+   "track": "21c5e2dc-5165-4937-a03c-24a6e2b36ec9",
    "person": "27f3dbcc-097c-41ad-8bbb-9dd0e0117cda",
    "role": "producer",
+   "source": "musicbrainz",
+   "alsoFrom": [
+    "https://charlixcx.fandom.com/wiki/Spring_breakers",
+    "https://www.discogs.com/release/32261274-Charli-XCX-Guess-Spring-Breakers"
+   ]
+  },
+  {
+   "track": "21c5e2dc-5165-4937-a03c-24a6e2b36ec9",
+   "person": "b12ef43e-72ad-43d0-b216-a8cd32f78852",
+   "role": "writer",
+   "source": "musicbrainz",
+   "alsoFrom": [
+    "https://charlixcx.fandom.com/wiki/Spring_breakers",
+    "https://www.discogs.com/release/32261274-Charli-XCX-Guess-Spring-Breakers"
+   ]
+  },
+  {
+   "track": "21c5e2dc-5165-4937-a03c-24a6e2b36ec9",
+   "person": "5706885b-7712-4be3-b809-db026e07d3a7",
+   "role": "writer",
+   "source": "musicbrainz",
+   "alsoFrom": [
+    "https://charlixcx.fandom.com/wiki/Spring_breakers",
+    "https://www.discogs.com/release/32261274-Charli-XCX-Guess-Spring-Breakers"
+   ]
+  },
+  {
+   "track": "21c5e2dc-5165-4937-a03c-24a6e2b36ec9",
+   "person": "27f3dbcc-097c-41ad-8bbb-9dd0e0117cda",
+   "role": "writer",
    "source": "musicbrainz",
    "alsoFrom": [
     "https://charlixcx.fandom.com/wiki/Spring_breakers",
@@ -43589,12 +43666,6 @@
    "source": "https://charlixcx.fandom.com/wiki/B2b"
   },
   {
-   "track": "9e687f51-1fa6-4374-b9e0-2e3df630bcd5",
-   "person": "757ed661-fbad-4e45-b1cd-a6b09f06f54a",
-   "role": "featuring",
-   "source": "https://charlixcx.fandom.com/wiki/360"
-  },
-  {
    "track": "85cc72aa-2e66-45fc-bc02-ce2ec036f82b",
    "person": "b12ef43e-72ad-43d0-b216-a8cd32f78852",
    "role": "writer",
@@ -46100,6 +46171,15 @@
    "person": "4cd73d32-a276-465d-a21a-4addf7b56e42",
    "role": "producer",
    "source": "https://charlixcx.fandom.com/wiki/Sorry_If_I_Hurt_You"
+  },
+  {
+   "track": "21c5e2dc-5165-4937-a03c-24a6e2b36ec9",
+   "person": "260b6184-8828-48eb-945c-bc4cb6fc34ca",
+   "role": "writer",
+   "source": "https://charlixcx.fandom.com/wiki/Spring_breakers",
+   "alsoFrom": [
+    "https://www.discogs.com/release/32261274-Charli-XCX-Guess-Spring-Breakers"
+   ]
   },
   {
    "track": "wiki:toocool",

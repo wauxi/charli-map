@@ -45,7 +45,7 @@ const page = (u) => pathOf(u);
 writeFileSync(out("graph-data.json"), JSON.stringify({
   center: data.center,
   people: data.people.map(({ id, name, group, members, aliases }) => ({ id, name, group, members, aliases, page: page(uri.person(id)) })),
-  tracks: data.tracks.map(({ id, title, album, owner, year, status, era, source, outsideCore, otherTitles }) => ({ id, title, album, owner, year, status, era, source, outsideCore, otherTitles, page: page(uri.track(id)) })),
+  tracks: data.tracks.map(({ id, title, album, owner, year, status, era, source, outsideCore, otherTitles, alsoOn }) => ({ id, title, album, owner, year, status, era, source, outsideCore, otherTitles, alsoOn, page: page(uri.track(id)) })),
   credits: data.credits.map(({ track, person, role }) => ({ track, person, role })),
 }));
 

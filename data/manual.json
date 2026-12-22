@@ -479,6 +479,16 @@
       "id": "f1c62a3b-90cd-4a6d-838b-7c27feeab8fe",
       "date": "2012-02-20",
       "source": "https://charlixcx.fandom.com/wiki/I'll_Never_Know"
+    },
+    {
+      "id": "03b3912a-06ae-448b-80be-64ef0d63d6ca",
+      "date": "2025-06-17",
+      "source": "https://msmsmsm.fandom.com/wiki/OOH"
+    },
+    {
+      "id": "e4497656-841e-45be-8c0e-481d53991d5f",
+      "date": "2021-01-28",
+      "source": "https://msmsmsm.fandom.com/wiki/UNISIL"
     }
   ],
   "exclude": [
@@ -611,6 +621,11 @@
       "id": "52455487-cec4-4940-ad8c-f1ec62d8cdb5",
       "title": "Spicy (Herve Pagez VIP)",
       "note": "Remix by someone outside the map; removed by hand, 2026-12-21"
+    },
+    {
+      "id": "5a4a85f2-1bbc-4635-8910-5469fcd1c26e",
+      "title": "An Idea",
+      "note": "Not on the album: only on the bonus 7\" of one vinyl edition of BRAT, and no collaborator is credited"
     }
   ],
   "dropCredits": [
@@ -643,6 +658,28 @@
       "person": "Tommy Cash",
       "role": "writer",
       "note": "MusicBrainz takes the writers of the original song. Slayyyter replaced him on the remix; Apple Music and Deezer do not credit him."
+    },
+    {
+      "track": "360",
+      "trackId": "9e687f51-1fa6-4374-b9e0-2e3df630bcd5",
+      "person": "Yung Lean",
+      "role": "featuring",
+      "note": "The wiki page mixes two versions: Yung Lean is on “360 featuring robyn & yung lean”, not on the original."
+    }
+  ],
+  "sourceTracks": {
+    "https://www.discogs.com/release/31377609-Charli-XCX-Featuring-Billie-Eilish-Guess": "8a1aba5a-c84b-4499-8d8b-5a8dd19fe863"
+  },
+  "titles": [
+    {
+      "id": "03b3912a-06ae-448b-80be-64ef0d63d6ca",
+      "title": "OOH",
+      "source": "https://msmsmsm.fandom.com/wiki/OOH"
+    },
+    {
+      "id": "66d8cd65-66b3-4118-bfd0-af536e9c20fa",
+      "title": "Open up",
+      "source": "https://charlixcx.fandom.com/wiki/Open_up"
     }
   ]
 }
