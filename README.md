@@ -1,10 +1,25 @@
 # Charli XCX collaboration map
 
-Website: https://wauxi.github.io/charli-map/
+An interactive map of who worked with Charli XCX, A. G. Cook and SOPHIE, on released and unreleased tracks.
 
-Student project for *Data Semantics for Arts* (University of Genoa).
-Who worked with Charli XCX, A. G. Cook and SOPHIE — on released and on unreleased tracks —
-published as a static website with JSON-LD markup, a vocabulary (T-Box) and SPARQL queries.
+**[Open the map](https://wauxi.github.io/charli-map/graph.html)** · [Website](https://wauxi.github.io/charli-map/)
+
+![The collaboration graph: people and tracks connected by credits](screenshots/graph.png)
+
+## What you can find out
+
+- Who worked on a track, in what role, and which source says so
+- How a person is connected to Charli, and through whom
+- How the circle of collaborators changed over the years: the graph has a timeline
+- What stayed unreleased, and which of those tracks leaked
+
+For example, A. G. Cook shares 135 tracks with Charli in this data, and 86 people and groups worked with both Charli and SOPHIE.
+
+## What is inside
+
+788 tracks, 744 people and groups, and 4,922 credits collected from MusicBrainz, Discogs and two fan wikis. Every credit keeps its source. Conflicts, duplicates and missing facts were resolved by hand in [`data/manual.json`](data/manual.json), and the [Data & quality](https://wauxi.github.io/charli-map/data.html) page describes the known limitations.
+
+Student project for *Data Semantics for Arts*, University of Genoa. The data is also published in a machine-readable form (JSON-LD) with its own vocabulary and SPARQL queries.
 
 ## Folders
 
